@@ -15,7 +15,7 @@ const sustainHero = 0.36;
 export function exposure(t: number) {
   const { outro } = TIMELINE;
   const open = 0.12 * smooth(0.6, 3.0, t) + 0.88 * smooth(2.5, 11, t);
-  const dim = 1 - 0.68 * smooth(outro.dimStart, outro.dimEnd, t);
+  const dim = 1 - 0.6 * smooth(outro.dimStart, outro.dimEnd, t);
   return { open, dim };
 }
 
@@ -211,7 +211,7 @@ export const NeuralScene: React.FC = () => {
             <stop offset="1" stopColor={COLORS.primary} stopOpacity={0} />
           </radialGradient>
           <radialGradient id="somaBase" cx="0.42" cy="0.4">
-            <stop offset="0" stopColor="#3B6077" />
+            <stop offset="0" stopColor="#2E6A9E" />
             <stop offset="0.7" stopColor={COLORS.fiber} />
             <stop offset="1" stopColor={COLORS.fiber} stopOpacity={0.6} />
           </radialGradient>

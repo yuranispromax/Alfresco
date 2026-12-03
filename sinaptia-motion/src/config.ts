@@ -18,14 +18,15 @@ export const TEXTS = {
  * (ver README → "Extraer colores del logo").
  */
 export const COLORS = {
-  background: '#03060B', // fondo
-  backgroundLift: '#0A1724', // halo de profundidad
-  fiber: '#1C3A4E', // ramificaciones en reposo
-  primary: '#36C9C6', // impulso / luz principal
-  secondary: '#4C7DFF', // luz secundaria / cresta
-  highlight: '#EAF8FF', // núcleo del destello
-  text: '#EEF4F8',
-  textSoft: '#9FB3C2',
+  // Tomados del logo original (sinaptia fondo.png): cian #5CE1E6 · azul marino #003B6F · blanco
+  background: '#02060C', // fondo (azul marino casi negro)
+  backgroundLift: '#00213F', // halo de profundidad (azul marino de marca, oscurecido)
+  fiber: '#16456E', // ramificaciones en reposo (azul marino de marca, aclarado)
+  primary: '#5CE1E6', // impulso / luz principal (cian del logo)
+  secondary: '#3C86C8', // luz de la cresta (azul marino de marca, iluminado)
+  highlight: '#F2FDFF', // núcleo del destello (blanco del logo)
+  text: '#FFFFFF',
+  textSoft: '#A9C3D6',
 };
 
 /**
@@ -34,9 +35,11 @@ export const COLORS = {
  * Mientras `src` sea null se muestra un marcador provisional.
  */
 export const LOGO = {
-  src: null as string | null, // p. ej. 'brand/sinaptia-logo.png'
-  maxWidth: 620,
-  maxHeight: 300,
+  src: 'brand/sinaptia-logo.png' as string | null, // extraído de 'sinaptia fondo.png' con scripts/extract-logo.py
+  maxWidth: 900,
+  maxHeight: 760,
+  /** El logo original ya contiene el eslogan → no se duplica como texto. */
+  includesSlogan: true,
 };
 
 export const TYPE = {

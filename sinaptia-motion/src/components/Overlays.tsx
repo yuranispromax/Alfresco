@@ -136,20 +136,20 @@ export const BrandClose: React.FC = () => {
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 46, transform: `translateY(${(1 - la) * 14}px)` }}>
         <div style={{ opacity: la, filter: `blur(${(1 - la) * 6}px)`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           {LOGO.src ? (
-            <Img src={staticFile(LOGO.src)} style={{ maxWidth: LOGO.maxWidth, maxHeight: LOGO.maxHeight, width: 'auto', height: 'auto', objectFit: 'contain' }} />
+            <Img src={staticFile(LOGO.src)} style={{ maxWidth: LOGO.maxWidth, maxHeight: LOGO.maxHeight, width: 'auto', height: 'auto', objectFit: 'contain', filter: `drop-shadow(0 0 40px ${COLORS.background})` }} />
           ) : (
             // MARCADOR PROVISIONAL — reemplazar por el logo original (config.ts → LOGO.src)
             <div style={{ fontFamily: TYPE.family, fontWeight: 200, fontSize: 104, letterSpacing: '0.34em', color: COLORS.text, paddingLeft: '0.34em' }}>SINAPTIA</div>
           )}
         </div>
-        <div
+        {!(LOGO.src && LOGO.includesSlogan) && <div
           style={{
             fontFamily: TYPE.family, fontWeight: 300, fontSize: TYPE.sloganSize, letterSpacing: '0.04em', color: COLORS.text,
             opacity: sa, transform: `translateY(${(1 - sa) * 10}px)`, filter: `blur(${(1 - sa) * 5}px)`,
           }}
         >
           {TEXTS.slogan}
-        </div>
+        </div>}
       </div>
     </AbsoluteFill>
   );
