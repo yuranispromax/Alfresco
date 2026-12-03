@@ -99,10 +99,14 @@ for (let k = 0; k < 26; k++) {
 if (FULL) {
   let at = S;
   P.chapters.forEach((c, i) => {
-    addSwell(at - 0.6, at + 0.5, 0.18, 0.04);
-    addTone(at, notes[i % 4], 0.06, 1.0, (i % 2 ? 0.25 : -0.25));
-    addTone(at, notes[i % 4] * 2, 0.018, 0.5, (i % 2 ? 0.25 : -0.25));
-    addTone(at, 55, 0.18, 0.35, 0, 0.01);
+    // necesidad: tono grave y opaco · solución: destello sináptico brillante
+    const sol = at + (c.need ? c.need.dur : 0);
+    if (c.need) { addTone(at, 110, 0.07, 1.4, 0, 0.3); addTone(at, 164.81, 0.03, 1.2, 0, 0.3); }
+    addSwell(sol - 0.6, sol + 0.5, 0.2, 0.04);
+    addTone(sol, notes[i % 4], 0.07, 1.1, (i % 2 ? 0.25 : -0.25));
+    addTone(sol, notes[i % 4] * 2, 0.022, 0.6, (i % 2 ? 0.25 : -0.25));
+    addTone(sol, 55, 0.2, 0.35, 0, 0.01);
+    if (c.decision) addTone(sol + c.voiceDur * 0.5 + 1.5, notes[(i + 2) % 4] * 1.5, 0.035, 0.7, 0.2);
     at += c.dur;
   });
   [329.63, 440, 554.37].forEach((f, i) => addTone(toOut(P.contact.sceneIn) + i * 0.06, f, 0.045, 1.6, (i - 1) * 0.2, 0.1));

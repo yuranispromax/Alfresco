@@ -58,27 +58,22 @@ Líneas: "Todo empieza… con una conexión." · "Personas." · "Datos." · "Dec
 
 La pieza sigue siendo comprensible sin sonido: todas las líneas existen como texto en pantalla.
 
-## Versión institucional completa (`SinaptiaCompleto`, ~2:24)
-Misma apertura (impulso → Personas · Datos · Decisiones → alejamiento) y luego **13 capítulos** sobre la red viva, con locución, antes del cierre con logo y contacto.
+## Versión institucional completa (`SinaptiaCompleto`, ~3:08)
+**Eje narrativo:** la razón de ser de Sinaptia es encontrar soluciones a través de **datos y decisiones**. Cada capítulo parte de una **necesidad real del cliente** (la red se apaga) y la resuelve con una **solución Sinaptia** (la red se enciende), cerrando con el par **Dato → Decisión**.
 
-| # | Capítulo |
-|---|---|
-| 01 | Quiénes somos · Hecho en Barranquilla |
-| 02 | Misión |
-| 03 | Ecosistema: 7 líneas de servicio |
-| 04 | CRM |
-| 05 | ERP · 11 módulos |
-| 06 | Educación (LMS) |
-| 07 | Automatización · IPS ocupacionales |
-| 08 | Asesorías SST · Calidad · Talento Humano + Diseño web |
-| 09 | LITA · asistente virtual con IA |
-| 10 | Normas: ISO 9001 · 45001 · 14001 · PESV · Habilitación |
-| 11 | Cómo trabajamos: 4 pasos |
-| 12 | Valores |
-| 13 | Visión 2030 |
-| — | Cierre: logo + WhatsApp, correo, Instagram, ciudad |
+| # | Necesidad del cliente | Solución | Dato → Decisión |
+|---|---|---|---|
+| 01 | — Manifiesto: "Cada empresa tiene datos. Pocas los convierten en decisiones." | Personas → Datos → Decisiones | — |
+| 02 | Pedidos por WhatsApp, citas en cuaderno | CRM | Contactos en tiempo real → a quién llamar hoy |
+| 03 | Inventario y gestión en Excel y carpetas | ERP · 11 módulos | Indicadores y alertas → actuar a tiempo |
+| 04 | Norma en el papel, auditoría sin evidencia | Asesorías SST/Calidad/TH + ISO, PESV, habilitación | Evidencia trazable → auditorías sin sorpresas |
+| 05 | No se ve dónde se pierde tiempo y dinero | Automatización (incl. IPS) | Cuellos de botella → qué automatizar primero |
+| 06 | Compradores sin respuesta | LITA (IA) + web | Intereses del comprador → clientes listos para cerrar |
+| 07 | Notas en Excel, comunicación en WhatsApp | Educación (LMS) | Seguimiento académico → intervenir a tiempo |
+| 08 | Cómo trabajamos | Diagnóstico → Configuración → Capacitación → Acompañamiento | — |
+| 09 | Hecho en Barranquilla · Visión 2030 · Valores | — | — |
+| — | Cierre: logo + WhatsApp, correo, Instagram, ciudad | | |
 
-- Textos, viñetas, duración y voz de cada capítulo: `src/chapters.json`.
+- Textos, viñetas, Dato/Decisión y voces: `src/chapters.json` (voces en `public/audio/voice/v2/`).
 - Render: `npm run render:full` → `out/sinaptia-completo-1920x1080-30fps.mp4`.
 - Tipografías de marca: Sora (titulares) y Plus Jakarta Sans (texto).
-- Fuente del contenido: web de Sinaptia, paleta y captions en la carpeta SINAPTIA del Drive.

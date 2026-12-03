@@ -6,7 +6,7 @@ import React, { createContext, useContext } from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { Camera, cameraAt } from './camera';
 
-export type Clock = { t: number; tp: number; cam: Camera; spark: number };
+export type Clock = { t: number; tp: number; cam: Camera; spark: number; level?: number };
 const Ctx = createContext<Clock | null>(null);
 
 export const ClockProvider: React.FC<{ value: Clock; children: React.ReactNode }> = ({ value, children }) => (

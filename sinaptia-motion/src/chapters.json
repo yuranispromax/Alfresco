@@ -3,43 +3,30 @@
  "outroSceneEnd": 45.0,
  "chapters": [
   {
-   "kicker": "Quiénes somos",
-   "title": "Hecho en Barranquilla",
-   "body": "Empresa barranquillera que impulsa la transformación digital de la Costa Caribe.",
-   "layout": "statement",
-   "voice": "audio/voice/ch01.mp3",
-   "voiceDur": 5.25,
-   "dur": 7.15
-  },
-  {
-   "kicker": "Misión",
-   "title": "Convertimos el caos operativo en control.",
-   "body": "Software propio —CRM, ERP, automatizaciones y plataformas educativas— con asesoría experta en SST, calidad y talento humano.",
-   "layout": "statement",
-   "voice": "audio/voice/ch02.mp3",
-   "voiceDur": 4.21,
-   "dur": 6.11
-  },
-  {
-   "kicker": "Un solo ecosistema",
-   "title": "Siete líneas de servicio, una sola plataforma",
+   "type": "manifesto",
+   "voice": "audio/voice/v2/00-razon.mp3",
+   "voiceDur": 11.55,
+   "dur": 13.75,
+   "kicker": "Nuestra razón de ser",
+   "title": "Cada empresa tiene datos. Pocas los convierten en decisiones.",
+   "body": "Sinaptia encuentra soluciones a través de los datos, para que decidas mejor.",
    "items": [
-    "CRM",
-    "ERP",
-    "Educación",
-    "Automatización",
-    "Diseño web",
-    "Asesorías",
-    "LITA · IA"
-   ],
-   "layout": "chips",
-   "voice": "audio/voice/ch03.mp3",
-   "voiceDur": 3.71,
-   "dur": 5.61
+    "Personas",
+    "Datos",
+    "Decisiones"
+   ]
   },
   {
-   "kicker": "Sinaptia · CRM",
-   "title": "Vender, agendar y atender en un solo lugar",
+   "type": "pair",
+   "need": {
+    "kicker": "Ventas y servicio al cliente",
+    "text": "¿Los pedidos llegan por WhatsApp, las citas se anotan en un cuaderno y el seguimiento vive en la cabeza del vendedor?",
+    "voice": "audio/voice/v2/01a.mp3",
+    "voiceDur": 7.16,
+    "dur": 8.46
+   },
+   "kicker": "Solución · Sinaptia CRM",
+   "title": "Ventas, reservas y clientes en un solo lugar",
    "items": [
     "Ventas y pipeline",
     "Reservas y calendario",
@@ -48,143 +35,169 @@
     "Catálogo en línea",
     "Bot de tareas repetitivas"
    ],
-   "layout": "list2",
-   "voice": "audio/voice/ch04.mp3",
-   "voiceDur": 5.15,
-   "dur": 7.05
+   "dato": "Cada contacto, pedido y cita en tiempo real",
+   "decision": "A quién llamar hoy y qué vender mañana",
+   "voice": "audio/voice/v2/01b.mp3",
+   "voiceDur": 8.05,
+   "dur": 18.81
   },
   {
-   "kicker": "Sinaptia · ERP",
+   "type": "pair",
+   "need": {
+    "kicker": "Gestión e inventario",
+    "text": "¿Tu inventario se sale de las manos y tu gestión vive entre carpetas, Excel y la memoria de una sola persona?",
+    "voice": "audio/voice/v2/02a.mp3",
+    "voiceDur": 7.16,
+    "dur": 8.46
+   },
+   "kicker": "Solución · Sinaptia ERP",
    "title": "Once módulos, una sola base de datos",
    "items": [
-    "Gestión de Calidad",
-    "Gestión Documental",
+    "Calidad",
+    "Documental",
     "SG-SST",
     "Talento Humano",
-    "Nómina y Novedades",
-    "Gestión de Compras",
-    "Gestión de Auditorías",
-    "Gestión Ambiental",
+    "Nómina",
+    "Compras",
+    "Auditorías",
+    "Ambiental",
     "Inventarios",
-    "Gestión Administrativa",
+    "Administrativa",
     "Capacitaciones"
    ],
-   "layout": "numbered",
-   "voice": "audio/voice/ch05.mp3",
-   "voiceDur": 4.83,
-   "dur": 6.73
+   "dato": "Indicadores con metas y alertas",
+   "decision": "Actuar antes de que llegue el problema",
+   "voice": "audio/voice/v2/02b.mp3",
+   "voiceDur": 7.63,
+   "dur": 18.39
   },
   {
-   "kicker": "Sinaptia · Educación",
-   "title": "Software para colegios y universidades",
-   "body": "Plataforma académica tipo LMS.",
+   "type": "pair",
+   "need": {
+    "kicker": "Normas y auditorías",
+    "text": "¿La norma existe en el papel, pero no en la operación? ¿Y cuando llega la auditoría, la evidencia no aparece?",
+    "voice": "audio/voice/v2/03a.mp3",
+    "voiceDur": 7.0,
+    "dur": 8.3
+   },
+   "kicker": "Solución · Asesorías + módulos normativos",
+   "title": "La norma vive en tu operación, no en una carpeta",
    "items": [
-    "Cursos y contenidos",
-    "Calificaciones",
-    "Matrícula y constancias",
-    "Comunicación con acudientes"
-   ],
-   "layout": "list2",
-   "voice": "audio/voice/ch06.mp3",
-   "voiceDur": 3.47,
-   "dur": 5.6
-  },
-  {
-   "kicker": "Sinaptia · Automatización",
-   "title": "Automatizamos lo que hoy haces a mano",
-   "items": [
-    "Flujos a la medida de tu operación",
-    "IPS ocupacionales: carga y entrega automática de resultados"
-   ],
-   "layout": "list1",
-   "voice": "audio/voice/ch07.mp3",
-   "voiceDur": 6.27,
-   "dur": 8.17
-  },
-  {
-   "kicker": "Asesorías · Diseño web",
-   "title": "Asesoría experta, aplicada a tu operación real",
-   "items": [
-    "Seguridad y Salud en el Trabajo",
-    "Calidad · ISO 9001",
+    "SST",
+    "Calidad",
     "Talento Humano",
-    "Páginas web a la medida"
-   ],
-   "layout": "list2",
-   "voice": "audio/voice/ch08.mp3",
-   "voiceDur": 7.31,
-   "dur": 9.21
-  },
-  {
-   "kicker": "LITA · Asistente virtual con IA",
-   "title": "Atiende a tus compradores las 24 horas",
-   "items": [
-    "Solo dice lo que es cierto",
-    "Pasa a una persona por WhatsApp",
-    "Recomienda por ti",
-    "Lleva a la acción"
-   ],
-   "layout": "list2",
-   "voice": "audio/voice/ch09.mp3",
-   "voiceDur": 6.92,
-   "dur": 8.82
-  },
-  {
-   "kicker": "Pensado para la norma colombiana",
-   "title": "Cumplimiento que vive en la operación",
-   "items": [
     "ISO 9001",
     "ISO 45001",
     "ISO 14001",
     "PESV",
     "Habilitación en salud"
    ],
-   "layout": "chips",
-   "voice": "audio/voice/ch10.mp3",
-   "voiceDur": 9.8,
-   "dur": 11.7
+   "dato": "Evidencia trazable en el sistema",
+   "decision": "Auditorías sin sorpresas",
+   "voice": "audio/voice/v2/03b.mp3",
+   "voiceDur": 11.89,
+   "dur": 22.49
   },
   {
+   "type": "pair",
+   "need": {
+    "kicker": "Procesos",
+    "text": "¿No ves dónde se pierde el tiempo, el dinero o la información?",
+    "voice": "audio/voice/v2/04a.mp3",
+    "voiceDur": 4.13,
+    "dur": 5.43
+   },
+   "kicker": "Solución · Automatización",
+   "title": "Automatizamos primero lo que más te cuesta",
+   "items": [
+    "Flujos a la medida de tu operación",
+    "IPS ocupacionales: resultados automáticos"
+   ],
+   "dato": "Dónde se van el tiempo y el dinero",
+   "decision": "Qué automatizar primero",
+   "voice": "audio/voice/v2/04b.mp3",
+   "voiceDur": 6.53,
+   "dur": 14.26
+  },
+  {
+   "type": "pair",
+   "need": {
+    "kicker": "Atención a compradores",
+    "text": "¿Tus compradores preguntan a cualquier hora y se van porque nadie les responde?",
+    "voice": "audio/voice/v2/05a.mp3",
+    "voiceDur": 4.75,
+    "dur": 6.05
+   },
+   "kicker": "Solución · LITA, asistente con IA",
+   "title": "Atiende las 24 horas y nunca inventa precios",
+   "items": [
+    "Responde al instante",
+    "Recomienda por ti",
+    "Pasa a una persona por WhatsApp",
+    "Páginas web a la medida"
+   ],
+   "dato": "Preguntas e intereses de cada comprador",
+   "decision": "Clientes listos para cerrar",
+   "voice": "audio/voice/v2/05b.mp3",
+   "voiceDur": 9.17,
+   "dur": 17.52
+  },
+  {
+   "type": "pair",
+   "need": {
+    "kicker": "Colegios y universidades",
+    "text": "¿Las notas viven en hojas de cálculo y la comunicación, en grupos de WhatsApp?",
+    "voice": "audio/voice/v2/06a.mp3",
+    "voiceDur": 5.07,
+    "dur": 6.37
+   },
+   "kicker": "Solución · Sinaptia Educación",
+   "title": "Cursos, notas y acudientes en una sola plataforma",
+   "items": [
+    "Cursos y contenidos",
+    "Calificaciones",
+    "Matrícula y constancias",
+    "Comunicación con acudientes"
+   ],
+   "dato": "Seguimiento académico de cada estudiante",
+   "decision": "Intervenir a tiempo",
+   "voice": "audio/voice/v2/06b.mp3",
+   "voiceDur": 7.63,
+   "dur": 16.3
+  },
+  {
+   "type": "steps",
+   "voice": "audio/voice/v2/07-pasos.mp3",
+   "voiceDur": 7.0,
+   "dur": 9.2,
    "kicker": "Cómo trabajamos",
-   "title": "De tu operación actual a Sinaptia",
+   "title": "Empezamos por entender tu operación",
    "items": [
     "Diagnóstico",
     "Configuración",
     "Capacitación",
     "Acompañamiento"
-   ],
-   "layout": "steps",
-   "voice": "audio/voice/ch11.mp3",
-   "voiceDur": 5.07,
-   "dur": 6.97
+   ]
   },
   {
-   "kicker": "Valores",
-   "title": "Lo que nos conecta",
+   "type": "vision",
+   "voice": "audio/voice/v2/08-vision.mp3",
+   "voiceDur": 9.64,
+   "dur": 11.84,
+   "kicker": "Hecho en Barranquilla · Visión 2030",
+   "title": "La plataforma tecnológica de referencia en Colombia.",
+   "body": "Empresa barranquillera que impulsa la transformación digital de la Costa Caribe.",
    "items": [
     "Integridad",
     "Cercanía",
     "Rigor técnico",
     "Confidencialidad",
     "Impacto real"
-   ],
-   "layout": "chips",
-   "voice": "audio/voice/ch12.mp3",
-   "voiceDur": 5.88,
-   "dur": 7.78
-  },
-  {
-   "kicker": "Visión 2030",
-   "title": "La plataforma tecnológica de referencia en Colombia.",
-   "body": "El primer nombre que una empresa piensa cuando necesita ordenar su operación.",
-   "layout": "statement",
-   "voice": "audio/voice/ch13.mp3",
-   "voiceDur": 6.61,
-   "dur": 8.51
+   ]
   }
  ],
  "contact": {
-  "voice": "audio/voice/ch14.mp3",
+  "voice": "audio/voice/v2/09-contacto.mp3",
   "voiceDur": 2.77,
   "lines": [
    "WhatsApp +57 310 819 8920",

@@ -20,7 +20,7 @@ import { smooth } from './lib/math';
 import { Clock, ClockProvider } from './lib/clock';
 import { NeuralScene } from './components/NeuralScene';
 import { Atmosphere, BrandClose, Flash, Grain, IntroText, SceneWords, Vignette } from './components/Overlays';
-import { CHAPTERS, CHAPTER_STARTS, CHAPTERS_TOTAL, Chapters } from './components/Chapters';
+import { CHAPTERS, CHAPTER_STARTS, CHAPTERS_TOTAL, Chapters, chapterState } from './components/Chapters';
 import PLAN from './chapters.json';
 
 const S = PLAN.splitScene;
@@ -45,9 +45,8 @@ function clockAt(t: number): Clock {
   if (t < S) return { t, tp: t, cam: cameraAt(t), spark: 0 };
   if (t < S + C) {
     const u = t - S;
-    let spark = 0;
-    for (const st of CHAPTER_STARTS) if (u >= st) spark = Math.max(spark, 0.55 * Math.exp(-(u - st) / 1.3));
-    return { t: S, tp: t, cam: chapterCam(u), spark };
+    const { level, spark } = chapterState(u);
+    return { t: S, tp: t, cam: chapterCam(u), spark, level };
   }
   const sc = t - C;
   return { t: sc, tp: t, cam: cameraAt(sc), spark: 0 };
@@ -56,7 +55,10 @@ function clockAt(t: number): Clock {
 /** Voces: apertura + capítulos + cierre + contacto (tiempos de salida). */
 const VOICES: { file: string; at: number; dur: number }[] = [
   ...VOICE.lines.map((l) => ({ ...l, at: toOut(l.at) })),
-  ...CHAPTERS.map((c, i) => ({ file: c.voice, at: S + CHAPTER_STARTS[i] + 0.6, dur: c.voiceDur })),
+  ...CHAPTERS.flatMap((c, i) => [
+    ...(c.need ? [{ file: c.need.voice, at: S + CHAPTER_STARTS[i] + 0.5, dur: c.need.voiceDur }] : []),
+    { file: c.voice, at: S + CHAPTER_STARTS[i] + (c.need ? c.need.dur + 0.4 : 0.6), dur: c.voiceDur },
+  ]),
   { file: PLAN.contact.voice, at: toOut(PLAN.contact.voiceAtScene), dur: PLAN.contact.voiceDur },
 ];
 

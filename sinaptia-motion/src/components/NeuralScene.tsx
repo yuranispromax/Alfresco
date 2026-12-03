@@ -58,8 +58,9 @@ function polyline(ax: Axon, u0: number, u1: number, cam: Camera) {
 }
 
 export const NeuralScene: React.FC = () => {
-  const { t, tp, cam, spark } = useClock();
-  const { open, dim } = exposure(t);
+  const { t, tp, cam, spark, level = 1 } = useClock();
+  const { open, dim: dim0 } = exposure(t);
+  const dim = dim0 * level;
   const cres = crescendo(t);
   const outroBlur = 3.5 * smooth(TIMELINE.outro.dimStart, TIMELINE.outro.dimEnd + 0.6, t);
   const layers: Layers = BLUR_LEVELS.map(() => []);
