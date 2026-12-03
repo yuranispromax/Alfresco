@@ -1,0 +1,21 @@
+{
+  "_comment": "Tiempos en segundos. Fuente única para video y audio (scripts/generate-audio.mjs).",
+  "fps": 30,
+  "duration": 40,
+  "flash": { "start": 0.35, "peak": 0.8, "end": 2.0 },
+  "impulse": [
+    { "axon": "A0", "from": 0.32, "to": 0.95, "start": 1.0, "end": 4.2 },
+    { "axon": "A1", "from": 0.04, "to": 0.95, "start": 5.2, "end": 7.6 },
+    { "axon": "A2", "from": 0.04, "to": 0.95, "start": 9.6, "end": 13.4 },
+    { "axon": "A3", "from": 0.04, "to": 0.95, "start": 15.6, "end": 19.4 }
+  ],
+  "intro": { "in": 2.6, "out": 6.2 },
+  "words": [
+    { "neuron": "N1", "in": 7.75, "out": 12.6 },
+    { "neuron": "N2", "in": 13.55, "out": 18.6 },
+    { "neuron": "N3", "in": 19.55, "out": 25.0 }
+  ],
+  "pullback": { "start": 23.8, "end": 33.2 },
+  "crescendo": { "start": 26.6, "peak": 30.2, "end": 33.8 },
+  "outro": { "dimStart": 33.6, "dimEnd": 35.6, "logoIn": 34.6, "sloganIn": 35.7 }
+}
