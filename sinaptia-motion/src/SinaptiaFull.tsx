@@ -9,6 +9,8 @@ import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoCon
 import '@fontsource/inter/200.css';
 import '@fontsource/inter/300.css';
 import '@fontsource/inter/400.css';
+import { loadNourd } from './lib/fonts';
+loadNourd();
 import '@fontsource/sora/300.css';
 import '@fontsource/sora/400.css';
 import '@fontsource/plus-jakarta-sans/400.css';

@@ -76,4 +76,5 @@ La pieza sigue siendo comprensible sin sonido: todas las líneas existen como te
 
 - Textos, viñetas, Dato/Decisión y voces: `src/chapters.json` (voces en `public/audio/voice/v2/`).
 - Render: `npm run render:full` → `out/sinaptia-completo-1920x1080-30fps.mp4`.
-- Tipografías de marca: Sora (titulares) y Plus Jakarta Sans (texto).
+- Tipografía de marca: **Nourd** (`public/fonts/`, cargada en `src/lib/fonts.ts`).
+- Personajes: **NEO** (consultor; razón de ser y cómo trabajamos) y **LITA** (asistente con IA; su solución y el cierre de visión). Recortes en `public/brand/characters/`; se asignan con `character` en `src/chapters.json` (`neo`, `lita`, `both`).

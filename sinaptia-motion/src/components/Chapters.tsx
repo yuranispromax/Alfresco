@@ -3,7 +3,7 @@
  * que llevan a una decisión. Contenido editable en src/chapters.json.
  */
 import React from 'react';
-import { AbsoluteFill } from 'remotion';
+import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { COLORS, TYPE } from '../config';
 import { clamp, smooth } from '../lib/math';
 import PLAN from '../chapters.json';
@@ -11,7 +11,51 @@ import PLAN from '../chapters.json';
 type Need = { kicker: string; text: string; voice: string; voiceDur: number; dur: number };
 export type Chapter = {
   type: string; kicker: string; title: string; body?: string; items?: string[];
-  dato?: string; decision?: string; need?: Need; voice: string; voiceDur: number; dur: number;
+  dato?: string; decision?: string; need?: Need; voice: string; voiceDur: number; dur: number; character?: string;
+};
+
+/** Personajes de marca: NEO (consultor) y LITA (asistente virtual con IA). */
+const CHARACTERS: Record<string, { src: string; label: string; role: string; ratio: number }> = {
+  neo: { src: 'brand/characters/neo.png', label: 'NEO', role: 'Consultor Sinaptia', ratio: 504 / 1459 },
+  lita: { src: 'brand/characters/lita.png', label: 'LITA', role: 'Asistente virtual con IA', ratio: 489 / 1503 },
+};
+
+const Character: React.FC<{ id: string; lt: number; at: number; x: number; h: number; delay?: number; compact?: boolean }> = ({ id, lt, at, x, h, delay = 0, compact }) => {
+  const c = CHARACTERS[id];
+  const a = smooth(at + delay, at + delay + 1.2, lt);
+  if (a <= 0) return null;
+  const w = h * c.ratio;
+  const bob = Math.sin((lt + delay) * 1.1) * 4;
+  const la = smooth(at + delay + 0.8, at + delay + 1.8, lt);
+  return (
+    <div style={{ position: 'absolute', left: x - w / 2, top: 975 - h, width: w, height: h }}>
+      {/* luz de piso */}
+      <div style={{ position: 'absolute', left: -w * 0.4, right: -w * 0.4, bottom: -26, height: 60, borderRadius: '50%', background: `radial-gradient(ellipse, ${COLORS.primary}55 0%, ${COLORS.primary}00 70%)`, opacity: a }} />
+      <Img
+        src={staticFile(c.src)}
+        style={{
+          width: w, height: h, opacity: a, transform: `translateY(${(1 - a) * 36 + bob}px)`,
+          filter: `blur(${(1 - a) * 8}px) drop-shadow(0 0 28px ${COLORS.primary}40) brightness(${0.9 + 0.1 * a})`,
+        }}
+      />
+      <div style={{ position: 'absolute', left: '50%', bottom: -52, transform: 'translateX(-50%)', display: 'flex', alignItems: 'baseline', gap: 10, whiteSpace: 'nowrap', opacity: la }}>
+        <span style={{ fontFamily: TYPE.body, fontWeight: 600, fontSize: 22, letterSpacing: '0.24em', color: COLORS.primary }}>{c.label}</span>
+        {!compact && <span style={{ fontFamily: TYPE.body, fontWeight: 400, fontSize: 18, color: COLORS.textSoft }}>{c.role}</span>}
+      </div>
+    </div>
+  );
+};
+
+const CharacterSlot: React.FC<{ who?: string; lt: number; at: number }> = ({ who, lt, at }) => {
+  if (!who) return null;
+  if (who === 'both')
+    return (
+      <>
+        <Character id="lita" lt={lt} at={at} x={1470} h={760} compact />
+        <Character id="neo" lt={lt} at={at} x={1720} h={790} delay={0.35} compact />
+      </>
+    );
+  return <Character id={who} lt={lt} at={at} x={1600} h={860} />;
 };
 export const CHAPTERS = PLAN.chapters as Chapter[];
 export const CHAPTER_STARTS = CHAPTERS.reduce<number[]>((a, _c, i) => (a.push(i ? a[i - 1] + CHAPTERS[i - 1].dur : 0), a), []);
@@ -161,6 +205,7 @@ const ChapterView: React.FC<{ c: Chapter; i: number; lt: number }> = ({ c, i, lt
             </div>
           </AbsoluteFill>
         )}
+        <CharacterSlot who={c.character} lt={lt} at={solAt + 0.3} />
       </>
     );
   } else {
@@ -181,6 +226,7 @@ const ChapterView: React.FC<{ c: Chapter; i: number; lt: number }> = ({ c, i, lt
           {c.type === 'steps' && <NodeChain items={items} lt={lt} at={1.6} span={c.voiceDur * 0.8} numbered />}
           {c.type === 'vision' && <div style={{ marginTop: 6 }}><Chips items={items} lt={lt} at={c.voiceDur * 0.25} span={c.voiceDur * 0.35} /></div>}
         </div>
+        <CharacterSlot who={c.character} lt={lt} at={0.6} />
       </AbsoluteFill>
     );
   }

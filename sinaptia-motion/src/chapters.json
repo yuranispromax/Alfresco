@@ -14,7 +14,8 @@
     "Personas",
     "Datos",
     "Decisiones"
-   ]
+   ],
+   "character": "neo"
   },
   {
    "type": "pair",
@@ -140,7 +141,8 @@
    "decision": "Clientes listos para cerrar",
    "voice": "audio/voice/v2/05b.mp3",
    "voiceDur": 9.17,
-   "dur": 17.52
+   "dur": 17.52,
+   "character": "lita"
   },
   {
    "type": "pair",
@@ -177,7 +179,8 @@
     "Configuración",
     "Capacitación",
     "Acompañamiento"
-   ]
+   ],
+   "character": "neo"
   },
   {
    "type": "vision",
@@ -193,7 +196,8 @@
     "Rigor técnico",
     "Confidencialidad",
     "Impacto real"
-   ]
+   ],
+   "character": "both"
   }
  ],
  "contact": {
