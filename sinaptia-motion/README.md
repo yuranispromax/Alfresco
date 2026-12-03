@@ -54,6 +54,6 @@ Líneas: "Todo empieza… con una conexión." · "Personas." · "Datos." · "Dec
 
 1. Colocar los MP3 en `public/audio/voice/` (`vo-01-intro.mp3` … `vo-05-cierre.mp3`).
 2. Opción A — sin re-renderizar: `bash scripts/mix-voice.sh` (mezcla con *ducking* del ambiente sobre el MP4 ya renderizado).
-3. Opción B — dentro de Remotion: `src/config.ts` → `VOICE.enabled = true` (tiempos en `VOICE.lines[].at`) y `npm run render`.
+3. Opción B — dentro de Remotion (activo por defecto): `src/config.ts` → `VOICE.enabled` (tiempos en `VOICE.lines[].at`) y `npm run render`.
 
 La pieza sigue siendo comprensible sin sonido: todas las líneas existen como texto en pantalla.
