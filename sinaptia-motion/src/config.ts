@@ -44,6 +44,9 @@ export const LOGO = {
 
 export const TYPE = {
   family: 'Inter, system-ui, sans-serif',
+  /** Tipografías de marca (web de Sinaptia): Sora para titulares, Plus Jakarta Sans para texto. */
+  display: '"Sora", Inter, system-ui, sans-serif',
+  body: '"Plus Jakarta Sans", Inter, system-ui, sans-serif',
   introSize: 50,
   wordSize: 96,
   sloganSize: 36,

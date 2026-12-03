@@ -9,8 +9,16 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const T = JSON.parse(readFileSync(join(root, 'src/timeline.json'), 'utf8'));
+// modo "full": versión institucional con capítulos (src/chapters.json) insertados tras el alejamiento
+const FULL = process.argv[2] === 'full';
+const P = JSON.parse(readFileSync(join(root, 'src/chapters.json'), 'utf8'));
+const S = P.splitScene;
+const C = FULL ? P.chapters.reduce((a, c) => a + c.dur, 0) : 0;
+const D = FULL ? S + C + (P.outroSceneEnd - S) : T.duration;
+const sc = (t) => (!FULL || t < S ? t : t < S + C ? S : t - C); // tiempo de salida → tiempo de escena
+const toOut = (x) => (!FULL || x < S ? x : x + C); // tiempo de escena → tiempo de salida
 const SR = 48000;
-const N = Math.round(T.duration * SR);
+const N = Math.round(D * SR);
 const L = new Float32Array(N);
 const R = new Float32Array(N);
 
@@ -24,8 +32,9 @@ const pad = [[55, 0.32], [82.41, 0.2], [110, 0.12], [164.81, 0.05]];
 const cres = T.crescendo;
 for (let i = 0; i < N; i++) {
   const t = i / SR;
-  const env = smooth(0.2, 5, t) * (0.55 + 0.25 * smooth(6, 14, t) + 0.35 * smooth(cres.start, cres.peak, t) * (1 - smooth(cres.peak, cres.end + 1, t)))
-    * (1 - 0.45 * smooth(T.outro.dimStart, T.outro.dimEnd, t)) * (1 - smooth(T.duration - 1.6, T.duration, t));
+  const q = sc(t);
+  const env = smooth(0.2, 5, q) * (0.55 + 0.25 * smooth(6, 14, q) + 0.35 * smooth(cres.start, cres.peak, q) * (1 - smooth(cres.peak, cres.end + 1, q)))
+    * (1 - 0.45 * smooth(T.outro.dimStart, T.outro.dimEnd, q)) * (1 - smooth(D - 1.6, D, t));
   let s = 0;
   for (const [f, a] of pad) s += a * Math.sin(TAU * f * t + Math.sin(TAU * 0.07 * t) * 0.6) * (0.8 + 0.2 * Math.sin(TAU * 0.11 * t + f));
   const v = s * env * 0.32;
@@ -36,7 +45,7 @@ for (let i = 0; i < N; i++) {
 let lpL = 0, lpR = 0;
 for (let i = 0; i < N; i++) {
   const t = i / SR;
-  const env = (0.02 + 0.015 * Math.sin(TAU * 0.05 * t)) * smooth(0.5, 4, t) * (1 - smooth(T.duration - 1.6, T.duration, t));
+  const env = (0.02 + 0.015 * Math.sin(TAU * 0.05 * t)) * smooth(0.5, 4, t) * (1 - smooth(D - 1.6, D, t));
   lpL += 0.012 * (rnd() - lpL); lpR += 0.012 * (rnd() - lpR);
   L[i] += lpL * env * 6; R[i] += lpR * env * 6;
 }
@@ -84,7 +93,20 @@ for (let k = 0; k < 26; k++) {
 }
 
 // 6) Cierre de marca: acorde cálido de resolución
-[220, 277.18, 329.63, 440].forEach((f, i) => addTone(T.outro.logoIn + i * 0.05, f, 0.07, 2.2, (i - 1.5) * 0.2, 0.12));
+[220, 277.18, 329.63, 440].forEach((f, i) => addTone(toOut(T.outro.logoIn) + i * 0.05, f, 0.07, 2.2, (i - 1.5) * 0.2, 0.12));
+
+// 7) Capítulos (solo versión completa): acento suave en cada cambio + acorde de contacto
+if (FULL) {
+  let at = S;
+  P.chapters.forEach((c, i) => {
+    addSwell(at - 0.6, at + 0.5, 0.18, 0.04);
+    addTone(at, notes[i % 4], 0.06, 1.0, (i % 2 ? 0.25 : -0.25));
+    addTone(at, notes[i % 4] * 2, 0.018, 0.5, (i % 2 ? 0.25 : -0.25));
+    addTone(at, 55, 0.18, 0.35, 0, 0.01);
+    at += c.dur;
+  });
+  [329.63, 440, 554.37].forEach((f, i) => addTone(toOut(P.contact.sceneIn) + i * 0.06, f, 0.045, 1.6, (i - 1) * 0.2, 0.1));
+}
 
 // normalizar a -3 dBFS con limitador suave
 let peak = 0;
@@ -99,5 +121,6 @@ for (let i = 0; i < N; i++) {
   buf.writeInt16LE(Math.round(Math.tanh(R[i] * g) * 32767), 46 + i * 4);
 }
 mkdirSync(join(root, 'public/audio'), { recursive: true });
-writeFileSync(join(root, 'public/audio/sinaptia-ambient.wav'), buf);
-console.log(`audio ok · ${T.duration}s · pico normalizado`);
+const outName = FULL ? 'sinaptia-ambient-full.wav' : 'sinaptia-ambient.wav';
+writeFileSync(join(root, 'public/audio', outName), buf);
+console.log(`audio ok · ${outName} · ${D.toFixed(2)}s · pico normalizado`);

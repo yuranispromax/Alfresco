@@ -8,10 +8,13 @@
     "audio": "node scripts/generate-audio.mjs",
     "render:test": "npm run audio && remotion render SinaptiaTest8s out/sinaptia-prueba-8s.mp4 --browser-executable=$BROWSER_BIN",
     "render": "npm run audio && remotion render Sinaptia out/sinaptia-40s-1920x1080-30fps.mp4 --browser-executable=$BROWSER_BIN",
-    "still": "remotion still Sinaptia --frame=1140 out/cierre.png --browser-executable=$BROWSER_BIN"
+    "still": "remotion still Sinaptia --frame=1140 out/cierre.png --browser-executable=$BROWSER_BIN",
+    "render:full": "node scripts/generate-audio.mjs full && remotion render SinaptiaCompleto out/sinaptia-completo-1920x1080-30fps.mp4 --browser-executable=$BROWSER_BIN"
   },
   "dependencies": {
     "@fontsource/inter": "^5.1.0",
+    "@fontsource/plus-jakarta-sans": "^5.2.5",
+    "@fontsource/sora": "^5.2.5",
     "@remotion/cli": "4.0.548",
     "react": "18.3.1",
     "react-dom": "18.3.1",

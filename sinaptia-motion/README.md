@@ -57,3 +57,28 @@ Líneas: "Todo empieza… con una conexión." · "Personas." · "Datos." · "Dec
 3. Opción B — dentro de Remotion (activo por defecto): `src/config.ts` → `VOICE.enabled` (tiempos en `VOICE.lines[].at`) y `npm run render`.
 
 La pieza sigue siendo comprensible sin sonido: todas las líneas existen como texto en pantalla.
+
+## Versión institucional completa (`SinaptiaCompleto`, ~2:24)
+Misma apertura (impulso → Personas · Datos · Decisiones → alejamiento) y luego **13 capítulos** sobre la red viva, con locución, antes del cierre con logo y contacto.
+
+| # | Capítulo |
+|---|---|
+| 01 | Quiénes somos · Hecho en Barranquilla |
+| 02 | Misión |
+| 03 | Ecosistema: 7 líneas de servicio |
+| 04 | CRM |
+| 05 | ERP · 11 módulos |
+| 06 | Educación (LMS) |
+| 07 | Automatización · IPS ocupacionales |
+| 08 | Asesorías SST · Calidad · Talento Humano + Diseño web |
+| 09 | LITA · asistente virtual con IA |
+| 10 | Normas: ISO 9001 · 45001 · 14001 · PESV · Habilitación |
+| 11 | Cómo trabajamos: 4 pasos |
+| 12 | Valores |
+| 13 | Visión 2030 |
+| — | Cierre: logo + WhatsApp, correo, Instagram, ciudad |
+
+- Textos, viñetas, duración y voz de cada capítulo: `src/chapters.json`.
+- Render: `npm run render:full` → `out/sinaptia-completo-1920x1080-30fps.mp4`.
+- Tipografías de marca: Sora (titulares) y Plus Jakarta Sans (texto).
+- Fuente del contenido: web de Sinaptia, paleta y captions en la carpeta SINAPTIA del Drive.

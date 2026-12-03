@@ -5,18 +5,14 @@ import { clamp, fadeWindow, smooth } from '../lib/math';
 import { neuronById } from '../lib/network';
 import { cameraAt, project, W, H } from '../lib/camera';
 import { exposure, impulseScreen } from './NeuralScene';
+import { useClock } from '../lib/clock';
 
-const useT = () => {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  return f / fps;
-};
+const useT = () => useClock().t;
 
 /** Fondo con halo de profundidad que sigue sutilmente a la cámara. */
 export const Atmosphere: React.FC = () => {
-  const t = useT();
+  const { t, cam } = useClock();
   const { open, dim } = exposure(t);
-  const cam = cameraAt(t);
   const gx = 50 + Math.sin(cam.pos.x / 2600) * 10;
   const gy = 46 + Math.sin(cam.pos.y / 1800) * 6;
   return (
@@ -91,8 +87,7 @@ export const IntroText: React.FC = () => {
 
 /** Palabras ancladas en el espacio 3D junto a cada neurona activada. */
 export const SceneWords: React.FC = () => {
-  const t = useT();
-  const cam = cameraAt(t);
+  const { t, cam } = useClock();
   return (
     <AbsoluteFill>
       {TIMELINE.words.map((w, i) => {
@@ -124,9 +119,10 @@ export const SceneWords: React.FC = () => {
 };
 
 /** Cierre de marca: logo original intacto + eslogan. */
-export const BrandClose: React.FC = () => {
+export const BrandClose: React.FC<{ contact?: { lines: string[]; sceneIn: number } }> = ({ contact }) => {
   const t = useT();
   const { outro } = TIMELINE;
+  const ca = contact ? smooth(contact.sceneIn, contact.sceneIn + 1.2, t) : 0;
   const la = smooth(outro.logoIn, outro.logoIn + 1.6, t);
   const sa = smooth(outro.sloganIn, outro.sloganIn + 1.4, t);
   if (la <= 0) return null;
@@ -136,7 +132,7 @@ export const BrandClose: React.FC = () => {
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 46, transform: `translateY(${(1 - la) * 14}px)` }}>
         <div style={{ opacity: la, filter: `blur(${(1 - la) * 6}px)`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           {LOGO.src ? (
-            <Img src={staticFile(LOGO.src)} style={{ maxWidth: LOGO.maxWidth, maxHeight: LOGO.maxHeight, width: 'auto', height: 'auto', objectFit: 'contain', filter: `drop-shadow(0 0 40px ${COLORS.background})` }} />
+            <Img src={staticFile(LOGO.src)} style={{ maxWidth: LOGO.maxWidth, maxHeight: contact ? LOGO.maxHeight - 260 * ca : LOGO.maxHeight, width: 'auto', height: 'auto', objectFit: 'contain', filter: `drop-shadow(0 0 40px ${COLORS.background})` }} />
           ) : (
             // MARCADOR PROVISIONAL — reemplazar por el logo original (config.ts → LOGO.src)
             <div style={{ fontFamily: TYPE.family, fontWeight: 200, fontSize: 104, letterSpacing: '0.34em', color: COLORS.text, paddingLeft: '0.34em' }}>SINAPTIA</div>
@@ -150,6 +146,16 @@ export const BrandClose: React.FC = () => {
         >
           {TEXTS.slogan}
         </div>}
+        {contact && ca > 0 && (
+          <div style={{ display: 'flex', gap: 22, alignItems: 'center', marginTop: -10, opacity: ca, filter: `blur(${(1 - ca) * 5}px)`, transform: `translateY(${(1 - ca) * 10}px)` }}>
+            {contact.lines.map((l, i) => (
+              <React.Fragment key={i}>
+                {i > 0 && <span style={{ width: 6, height: 6, borderRadius: '50%', background: COLORS.primary, boxShadow: `0 0 8px ${COLORS.primary}` }} />}
+                <span style={{ fontFamily: TYPE.body, fontWeight: i === 0 ? 600 : 400, fontSize: 28, color: i === 0 ? COLORS.text : COLORS.textSoft, whiteSpace: 'nowrap' }}>{l}</span>
+              </React.Fragment>
+            ))}
+          </div>
+        )}
       </div>
     </AbsoluteFill>
   );

@@ -1,5 +1,6 @@
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill } from 'remotion';
+import { useClock } from '../lib/clock';
 import { COLORS, TIMELINE } from '../config';
 import { clamp, smooth, bezier, V3 } from '../lib/math';
 import { axons, neurons, RINGS, WIDTH_CLASSES, Axon } from '../lib/network';
@@ -57,10 +58,7 @@ function polyline(ax: Axon, u0: number, u1: number, cam: Camera) {
 }
 
 export const NeuralScene: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = frame / fps;
-  const cam = cameraAt(t);
+  const { t, tp, cam, spark } = useClock();
   const { open, dim } = exposure(t);
   const cres = crescendo(t);
   const outroBlur = 3.5 * smooth(TIMELINE.outro.dimStart, TIMELINE.outro.dimEnd + 0.6, t);
@@ -132,7 +130,7 @@ export const NeuralScene: React.FC = () => {
   }
 
   // ── Axones ────────────────────────────────────────────────────────
-  const amb = (0.08 + 0.22 * smooth(5, 14, t) + 0.85 * cres) * dim;
+  const amb = (0.08 + 0.22 * smooth(5, 14, t) + 0.85 * cres + spark) * dim;
   for (const ax of axons) {
     const chunks = ax.hero ? 8 : 4;
     for (let c = 0; c < chunks; c++) {
@@ -183,7 +181,7 @@ export const NeuralScene: React.FC = () => {
       // antes de arrancar, punto latente en el origen del primer impulso
       if (ax.id === 'A0' && t < seg.start) head(seg.from, 5, smooth(0.5, 0.9, t), 'A0spark');
     } else if (amb > 0.02) {
-      const cycle = ((t + ax.pulsePhase) / ax.pulsePeriod) % 1.4;
+      const cycle = ((tp + ax.pulsePhase) / ax.pulsePeriod) % 1.4;
       if (cycle <= 1) {
         lit(cycle - 0.12, cycle, cres > 0.15 ? COLORS.secondary : COLORS.primary, amb * 0.8, 1.4, `${ax.id}p`);
         head(cycle, 3, amb * 0.9, `${ax.id}ph`);

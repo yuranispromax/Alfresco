@@ -1,0 +1,198 @@
+{
+ "splitScene": 33.6,
+ "outroSceneEnd": 45.0,
+ "chapters": [
+  {
+   "kicker": "Quiénes somos",
+   "title": "Hecho en Barranquilla",
+   "body": "Empresa barranquillera que impulsa la transformación digital de la Costa Caribe.",
+   "layout": "statement",
+   "voice": "audio/voice/ch01.mp3",
+   "voiceDur": 5.25,
+   "dur": 7.15
+  },
+  {
+   "kicker": "Misión",
+   "title": "Convertimos el caos operativo en control.",
+   "body": "Software propio —CRM, ERP, automatizaciones y plataformas educativas— con asesoría experta en SST, calidad y talento humano.",
+   "layout": "statement",
+   "voice": "audio/voice/ch02.mp3",
+   "voiceDur": 4.21,
+   "dur": 6.11
+  },
+  {
+   "kicker": "Un solo ecosistema",
+   "title": "Siete líneas de servicio, una sola plataforma",
+   "items": [
+    "CRM",
+    "ERP",
+    "Educación",
+    "Automatización",
+    "Diseño web",
+    "Asesorías",
+    "LITA · IA"
+   ],
+   "layout": "chips",
+   "voice": "audio/voice/ch03.mp3",
+   "voiceDur": 3.71,
+   "dur": 5.61
+  },
+  {
+   "kicker": "Sinaptia · CRM",
+   "title": "Vender, agendar y atender en un solo lugar",
+   "items": [
+    "Ventas y pipeline",
+    "Reservas y calendario",
+    "Servicio al cliente",
+    "Facturación y pagos",
+    "Catálogo en línea",
+    "Bot de tareas repetitivas"
+   ],
+   "layout": "list2",
+   "voice": "audio/voice/ch04.mp3",
+   "voiceDur": 5.15,
+   "dur": 7.05
+  },
+  {
+   "kicker": "Sinaptia · ERP",
+   "title": "Once módulos, una sola base de datos",
+   "items": [
+    "Gestión de Calidad",
+    "Gestión Documental",
+    "SG-SST",
+    "Talento Humano",
+    "Nómina y Novedades",
+    "Gestión de Compras",
+    "Gestión de Auditorías",
+    "Gestión Ambiental",
+    "Inventarios",
+    "Gestión Administrativa",
+    "Capacitaciones"
+   ],
+   "layout": "numbered",
+   "voice": "audio/voice/ch05.mp3",
+   "voiceDur": 4.83,
+   "dur": 6.73
+  },
+  {
+   "kicker": "Sinaptia · Educación",
+   "title": "Software para colegios y universidades",
+   "body": "Plataforma académica tipo LMS.",
+   "items": [
+    "Cursos y contenidos",
+    "Calificaciones",
+    "Matrícula y constancias",
+    "Comunicación con acudientes"
+   ],
+   "layout": "list2",
+   "voice": "audio/voice/ch06.mp3",
+   "voiceDur": 3.47,
+   "dur": 5.6
+  },
+  {
+   "kicker": "Sinaptia · Automatización",
+   "title": "Automatizamos lo que hoy haces a mano",
+   "items": [
+    "Flujos a la medida de tu operación",
+    "IPS ocupacionales: carga y entrega automática de resultados"
+   ],
+   "layout": "list1",
+   "voice": "audio/voice/ch07.mp3",
+   "voiceDur": 6.27,
+   "dur": 8.17
+  },
+  {
+   "kicker": "Asesorías · Diseño web",
+   "title": "Asesoría experta, aplicada a tu operación real",
+   "items": [
+    "Seguridad y Salud en el Trabajo",
+    "Calidad · ISO 9001",
+    "Talento Humano",
+    "Páginas web a la medida"
+   ],
+   "layout": "list2",
+   "voice": "audio/voice/ch08.mp3",
+   "voiceDur": 7.31,
+   "dur": 9.21
+  },
+  {
+   "kicker": "LITA · Asistente virtual con IA",
+   "title": "Atiende a tus compradores las 24 horas",
+   "items": [
+    "Solo dice lo que es cierto",
+    "Pasa a una persona por WhatsApp",
+    "Recomienda por ti",
+    "Lleva a la acción"
+   ],
+   "layout": "list2",
+   "voice": "audio/voice/ch09.mp3",
+   "voiceDur": 6.92,
+   "dur": 8.82
+  },
+  {
+   "kicker": "Pensado para la norma colombiana",
+   "title": "Cumplimiento que vive en la operación",
+   "items": [
+    "ISO 9001",
+    "ISO 45001",
+    "ISO 14001",
+    "PESV",
+    "Habilitación en salud"
+   ],
+   "layout": "chips",
+   "voice": "audio/voice/ch10.mp3",
+   "voiceDur": 9.8,
+   "dur": 11.7
+  },
+  {
+   "kicker": "Cómo trabajamos",
+   "title": "De tu operación actual a Sinaptia",
+   "items": [
+    "Diagnóstico",
+    "Configuración",
+    "Capacitación",
+    "Acompañamiento"
+   ],
+   "layout": "steps",
+   "voice": "audio/voice/ch11.mp3",
+   "voiceDur": 5.07,
+   "dur": 6.97
+  },
+  {
+   "kicker": "Valores",
+   "title": "Lo que nos conecta",
+   "items": [
+    "Integridad",
+    "Cercanía",
+    "Rigor técnico",
+    "Confidencialidad",
+    "Impacto real"
+   ],
+   "layout": "chips",
+   "voice": "audio/voice/ch12.mp3",
+   "voiceDur": 5.88,
+   "dur": 7.78
+  },
+  {
+   "kicker": "Visión 2030",
+   "title": "La plataforma tecnológica de referencia en Colombia.",
+   "body": "El primer nombre que una empresa piensa cuando necesita ordenar su operación.",
+   "layout": "statement",
+   "voice": "audio/voice/ch13.mp3",
+   "voiceDur": 6.61,
+   "dur": 8.51
+  }
+ ],
+ "contact": {
+  "voice": "audio/voice/ch14.mp3",
+  "voiceDur": 2.77,
+  "lines": [
+   "WhatsApp +57 310 819 8920",
+   "Sinaptiasgi@gmail.com",
+   "@sinaptiasgi",
+   "Barranquilla, Atlántico · Colombia"
+  ],
+  "sceneIn": 38.2,
+  "voiceAtScene": 40.3
+ }
+}
