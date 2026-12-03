@@ -1,0 +1,108 @@
+{
+  "duration": 97,
+  "music": "audio/sinaptia-corporativo-musica.mp3",
+  "voices": [
+    { "file": "audio/voice/corp/01.mp3", "at": 2.2, "dur": 1.57 },
+    { "file": "audio/voice/corp/02.mp3", "at": 6.9, "dur": 9.56 },
+    { "file": "audio/voice/corp/03.mp3", "at": 19.7, "dur": 5.41 },
+    { "file": "audio/voice/corp/04.mp3", "at": 27.7, "dur": 1.65 },
+    { "file": "audio/voice/corp/05.mp3", "at": 29.9, "dur": 5.56 },
+    { "file": "audio/voice/corp/06.mp3", "at": 36.1, "dur": 5.15 },
+    { "file": "audio/voice/corp/07.mp3", "at": 41.9, "dur": 5.33 },
+    { "file": "audio/voice/corp/08.mp3", "at": 47.7, "dur": 3.87 },
+    { "file": "audio/voice/corp/09.mp3", "at": 52.1, "dur": 5.41 },
+    { "file": "audio/voice/corp/10.mp3", "at": 58.1, "dur": 3.87 },
+    { "file": "audio/voice/corp/11.mp3", "at": 64.8, "dur": 6.03 },
+    { "file": "audio/voice/corp/12.mp3", "at": 74.8, "dur": 7.39 },
+    { "file": "audio/voice/vo-05-cierre.mp3", "at": 85.4, "dur": 5.07 },
+    { "file": "audio/voice/v2/09-contacto.mp3", "at": 91.2, "dur": 2.77 }
+  ],
+  "sections": [
+    { "id": "quienes", "label": "Quiénes somos", "from": 6.2, "to": 19.0 },
+    { "id": "proposito", "label": "Propósito", "from": 19.0, "to": 27.0 },
+    { "id": "hacemos", "label": "Qué hacemos", "from": 27.0, "to": 64.0 },
+    { "id": "metodo", "label": "Cómo trabajamos", "from": 64.0, "to": 74.0 },
+    { "id": "vision", "label": "Visión 2030", "from": 74.0, "to": 84.0 }
+  ],
+  "opening": {
+    "wordmark": "SINAPTIA",
+    "tagline": "Tecnología · Consultoría · Inteligencia artificial"
+  },
+  "quienes": {
+    "title": "Tecnología y consultoría, hecha en Barranquilla.",
+    "body": "Un mismo equipo que une software, inteligencia artificial y asesoría normativa para que las empresas decidan con datos.",
+    "pillars": [
+      { "name": "Software a la medida", "desc": "CRM, ERP y plataformas", "at": 11.3 },
+      { "name": "Inteligencia artificial", "desc": "Asistentes y automatización", "at": 12.6 },
+      { "name": "Asesoría normativa", "desc": "SST · Calidad · ISO", "at": 14.1 }
+    ]
+  },
+  "proposito": {
+    "lead": "Conectamos",
+    "words": [
+      { "text": "personas", "at": 22.4 },
+      { "text": "datos", "at": 23.3 },
+      { "text": "decisiones", "at": 24.1 }
+    ]
+  },
+  "hacemos": {
+    "title": "Soluciones que convierten datos en decisiones",
+    "services": [
+      {
+        "name": "Sinaptia CRM", "at": 29.6,
+        "desc": "Ventas, reservas y clientes en un solo lugar.",
+        "tags": ["Ventas y pipeline", "Reservas y calendario", "Servicio al cliente", "Facturación y pagos", "Catálogo en línea"],
+        "dato": "Cada contacto, pedido y cita en tiempo real", "decision": "A quién llamar hoy y qué vender mañana"
+      },
+      {
+        "name": "Sinaptia ERP", "at": 35.8,
+        "desc": "Once módulos, una sola base de datos.",
+        "tags": ["Calidad", "Documental", "SG-SST", "Talento Humano", "Nómina", "Compras", "Auditorías", "Ambiental", "Inventarios", "Administrativa", "Capacitaciones"],
+        "dato": "Indicadores con metas y alertas", "decision": "Actuar antes de que llegue el problema"
+      },
+      {
+        "name": "Asesoría normativa", "at": 41.6,
+        "desc": "La norma vive en tu operación, no en una carpeta.",
+        "tags": ["SST", "Calidad", "Talento Humano", "ISO 9001", "ISO 45001", "ISO 14001", "PESV", "Habilitación en salud"],
+        "dato": "Evidencia trazable en el sistema", "decision": "Auditorías sin sorpresas"
+      },
+      {
+        "name": "Automatización", "at": 47.4,
+        "desc": "Automatizamos primero lo que más te cuesta.",
+        "tags": ["Flujos a la medida de tu operación", "IPS ocupacionales: resultados automáticos"],
+        "dato": "Dónde se van el tiempo y el dinero", "decision": "Qué automatizar primero"
+      },
+      {
+        "name": "Asistente LITA", "at": 51.8, "character": "lita",
+        "desc": "Inteligencia artificial que atiende las 24 horas y nunca inventa precios.",
+        "tags": ["Responde al instante", "Recomienda por ti", "Pasa a una persona por WhatsApp", "Páginas web a la medida"],
+        "dato": "Preguntas e intereses de cada comprador", "decision": "Clientes listos para cerrar"
+      },
+      {
+        "name": "Sinaptia Educación", "at": 57.8,
+        "desc": "Cursos, notas y acudientes en una sola plataforma.",
+        "tags": ["Cursos y contenidos", "Calificaciones", "Matrícula y constancias", "Comunicación con acudientes"],
+        "dato": "Seguimiento académico de cada estudiante", "decision": "Intervenir a tiempo"
+      }
+    ]
+  },
+  "metodo": {
+    "title": "Empezamos por entender tu operación.",
+    "steps": [
+      { "name": "Diagnóstico", "desc": "Entendemos tus procesos y tus datos", "at": 66.6 },
+      { "name": "Configuración", "desc": "Ajustamos la solución a tu medida", "at": 67.7 },
+      { "name": "Capacitación", "desc": "Tu equipo la domina desde el inicio", "at": 68.8 },
+      { "name": "Acompañamiento", "desc": "Seguimos contigo después de implementar", "at": 69.9 }
+    ]
+  },
+  "vision": {
+    "title": "La plataforma tecnológica de referencia en Colombia.",
+    "body": "Empresa barranquillera que impulsa la transformación digital de la Costa Caribe.",
+    "values": ["Integridad", "Cercanía", "Rigor técnico", "Confidencialidad", "Impacto real"]
+  },
+  "close": {
+    "logoIn": 84.4,
+    "contactIn": 90.6,
+    "contact": ["WhatsApp +57 310 819 8920", "Sinaptiasgi@gmail.com", "@sinaptiasgi", "Barranquilla, Atlántico · Colombia"]
+  }
+}

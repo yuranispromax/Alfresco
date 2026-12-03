@@ -78,3 +78,20 @@ La pieza sigue siendo comprensible sin sonido: todas las líneas existen como te
 - Render: `npm run render:full` → `out/sinaptia-completo-1920x1080-30fps.mp4`.
 - Tipografía de marca: **Nourd** (`public/fonts/`, cargada en `src/lib/fonts.ts`).
 - Personajes: **NEO** (consultor; razón de ser y cómo trabajamos) y **LITA** (asistente con IA; su solución y el cierre de visión). Recortes en `public/brand/characters/`; se asignan con `character` en `src/chapters.json` (`neo`, `lita`, `both`).
+
+## Video corporativo (≈1:37) — `SinaptiaCorporativo`
+
+Pieza institucional enfocada en **quiénes somos y qué hacemos**, con estética editorial (retícula, índice de secciones, Nourd).
+
+| Tramo | Sección | Contenido |
+|---|---|---|
+| 0–6 s | Apertura | Wordmark SINAPTIA · "Somos Sinaptia" |
+| 6–19 s | 01 Quiénes somos | Tecnología y consultoría de Barranquilla · 3 pilares |
+| 19–27 s | 02 Propósito | Conectamos personas, datos y decisiones |
+| 27–64 s | 03 Qué hacemos | CRM, ERP, Asesoría normativa, Automatización, LITA, Educación (cada una con Dato → Decisión) |
+| 64–74 s | 04 Cómo trabajamos | Diagnóstico → Configuración → Capacitación → Acompañamiento (NEO) |
+| 74–84 s | 05 Visión 2030 | Referente tecnológico en Colombia · valores (LITA + NEO) |
+| 84–97 s | Cierre | Logo original + contacto |
+
+- Textos, tiempos y voces: `src/corporate.json`. Locución: `public/audio/voice/corp/`. Música: `public/audio/sinaptia-corporativo-musica.mp3`.
+- Render: `npm run render:corporativo` (con `BROWSER_BIN` definido).
