@@ -50,3 +50,21 @@ export const TYPE = {
 };
 
 export const VIDEO = { width: 1920, height: 1080, fps: timeline.fps };
+
+/**
+ * Locución (voz colombiana). Archivos en public/audio/voice/.
+ * `enabled: false` → la pieza se renderiza solo con el ambiente.
+ * `at` = segundo en que arranca cada línea (sincronizado con timeline.json).
+ */
+export const VOICE = {
+  enabled: false,
+  volume: 1.0,
+  ambientDuck: 0.55, // volumen del ambiente mientras hay voz
+  lines: [
+    { file: 'audio/voice/vo-01-intro.mp3', at: 2.7, dur: 2.9 },
+    { file: 'audio/voice/vo-02-personas.mp3', at: 7.9, dur: 1.0 },
+    { file: 'audio/voice/vo-03-datos.mp3', at: 13.7, dur: 0.8 },
+    { file: 'audio/voice/vo-04-decisiones.mp3', at: 19.7, dur: 1.1 },
+    { file: 'audio/voice/vo-05-cierre.mp3', at: 35.0, dur: 5.0 },
+  ],
+};

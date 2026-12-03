@@ -48,3 +48,12 @@ Copiar los HEX dominantes a `COLORS.primary` (impulso) y `COLORS.secondary` (cre
 
 ## Audio
 Sintetizado desde cero por `scripts/generate-audio.mjs` (sin muestras de terceros): colchón grave, aire filtrado, golpe suave en el destello, acentos tonales en cada sinapsis y acorde de resolución en el logo. La pieza es comprensible sin sonido.
+
+## Locución (voz colombiana)
+Líneas: "Todo empieza… con una conexión." · "Personas." · "Datos." · "Decisiones." · "Sinaptia. Conectamos personas, datos y decisiones."
+
+1. Colocar los MP3 en `public/audio/voice/` (`vo-01-intro.mp3` … `vo-05-cierre.mp3`).
+2. Opción A — sin re-renderizar: `bash scripts/mix-voice.sh` (mezcla con *ducking* del ambiente sobre el MP4 ya renderizado).
+3. Opción B — dentro de Remotion: `src/config.ts` → `VOICE.enabled = true` (tiempos en `VOICE.lines[].at`) y `npm run render`.
+
+La pieza sigue siendo comprensible sin sonido: todas las líneas existen como texto en pantalla.
