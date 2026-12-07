@@ -7,3 +7,5 @@ Fuentes.html
 *.woff
 *.woff2
 sinaptia-web.zip
+# Tipografía con licencia (Nourd): no versionar
+sinaptia-web/media/fonts/

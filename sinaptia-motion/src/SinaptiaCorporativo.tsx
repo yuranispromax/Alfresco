@@ -5,7 +5,7 @@
  */
 import React from 'react';
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { loadBrandFont } from './lib/fonts';
+import { ACCENT_FAMILY, loadBrandFont } from './lib/fonts';
 import { COLORS, LOGO, TYPE } from './config';
 import { clamp, rng, smooth } from './lib/math';
 import D from './corporate.json';
@@ -22,6 +22,13 @@ const CYAN = COLORS.primary;
 const rv = (t: number, at: number, d = 0.9) => smooth(at, at + d, t);
 const lift = (a: number, px = 26): React.CSSProperties => ({ opacity: a, transform: `translateY(${(1 - a) * px}px)` });
 const win = (t: number, from: number, to: number, fin = 0.7, fout = 0.6) => smooth(from, from + fin, t) * (1 - smooth(to - fout, to, t));
+
+
+/** Texto con *palabras de acento* en cursiva serif cian. */
+const ACCENT: React.CSSProperties = { fontFamily: ACCENT_FAMILY, fontStyle: 'italic', fontWeight: 500, color: COLORS.primary, letterSpacing: '-0.01em' };
+const Rich: React.FC<{ text: string }> = ({ text }) => (
+  <>{text.split(/(\*[^*]+\*)/).map((p, i) => (p.startsWith('*') ? <em key={i} style={ACCENT}>{p.slice(1, -1)}</em> : <React.Fragment key={i}>{p}</React.Fragment>))}</>
+);
 
 /* ───────────────────────── Fondo ───────────────────────── */
 
@@ -162,7 +169,7 @@ const Quienes: React.FC<{ t: number }> = ({ t }) => {
     <AbsoluteFill style={{ opacity: o, fontFamily: F }}>
       <div style={{ position: 'absolute', left: M, top: 360, width: 940 }}>
         <Kicker n={1} text="Quiénes somos" a={rv(t, s.from + 0.2)} />
-        <div style={{ marginTop: 40, fontSize: 72, fontWeight: 600, lineHeight: 1.08, color: COLORS.text, letterSpacing: '-0.025em', ...lift(rv(t, s.from + 0.5, 1.1)) }}>{q.title}</div>
+        <div style={{ marginTop: 40, fontSize: 72, fontWeight: 600, lineHeight: 1.08, color: COLORS.text, letterSpacing: '-0.025em', ...lift(rv(t, s.from + 0.5, 1.1)) }}><Rich text={q.title} /></div>
         <div style={{ marginTop: 38, fontSize: 30, fontWeight: 300, lineHeight: 1.45, color: COLORS.textSoft, maxWidth: 900, ...lift(rv(t, s.from + 1.3, 1.1)) }}>{q.body}</div>
       </div>
       <div style={{ position: 'absolute', left: 1220, top: 400, width: 560, display: 'flex', flexDirection: 'column', gap: 46 }}>
@@ -205,7 +212,7 @@ const Proposito: React.FC<{ t: number }> = ({ t }) => {
           const a = rv(t, w.at, 0.7);
           return (
             <React.Fragment key={i}>
-              <span style={{ display: 'inline-block', color: CYAN, ...lift(a, 20) }}>
+              <span style={{ display: 'inline-block', ...ACCENT, fontWeight: 500, ...lift(a, 20) }}>
                 {w.text}
                 {i === 0 ? ',' : i === 1 ? '\u00a0y' : '.'}
               </span>
@@ -251,7 +258,7 @@ const Hacemos: React.FC<{ t: number }> = ({ t }) => {
     <AbsoluteFill style={{ opacity: o, fontFamily: F }}>
       <div style={{ position: 'absolute', left: M, top: 170 }}>
         <Kicker n={3} text="Qué hacemos" a={rv(t, s.from + 0.2)} />
-        <div style={{ marginTop: 26, fontSize: 50, fontWeight: 600, letterSpacing: '-0.02em', color: COLORS.text, ...lift(rv(t, s.from + 0.5)) }}>{D.hacemos.title}</div>
+        <div style={{ marginTop: 26, fontSize: 50, fontWeight: 600, letterSpacing: '-0.02em', color: COLORS.text, ...lift(rv(t, s.from + 0.5)) }}><Rich text={D.hacemos.title} /></div>
       </div>
       {/* Índice de servicios */}
       <div style={{ position: 'absolute', left: M, top: 380, width: 600 }}>
@@ -328,7 +335,7 @@ const Metodo: React.FC<{ t: number }> = ({ t }) => {
     <AbsoluteFill style={{ opacity: o, fontFamily: F }}>
       <div style={{ position: 'absolute', left: M, top: 250, width: 1200 }}>
         <Kicker n={4} text="Cómo trabajamos" a={rv(t, s.from + 0.2)} />
-        <div style={{ marginTop: 34, fontSize: 68, fontWeight: 600, letterSpacing: '-0.025em', color: COLORS.text, lineHeight: 1.08, ...lift(rv(t, s.from + 0.5, 1.1)) }}>{D.metodo.title}</div>
+        <div style={{ marginTop: 34, fontSize: 68, fontWeight: 600, letterSpacing: '-0.025em', color: COLORS.text, lineHeight: 1.08, ...lift(rv(t, s.from + 0.5, 1.1)) }}><Rich text={D.metodo.title} /></div>
       </div>
       <div style={{ position: 'absolute', left: M, top: y, width: xs[3] - M, height: 2, background: `${COLORS.textSoft}26` }}>
         <div style={{ width: `${line * 100}%`, height: 2, background: CYAN }} />
@@ -361,7 +368,7 @@ const Vision: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ position: 'absolute', left: M - 10, top: 150, fontSize: 380, fontWeight: 600, color: 'transparent', WebkitTextStroke: `2px ${CYAN}`, opacity: 0.16 * rv(t, s.from + 0.2, 1.5), letterSpacing: '-0.02em', lineHeight: 1 }}>2030</div>
       <div style={{ position: 'absolute', left: M, top: 280, width: 1150 }}>
         <Kicker n={5} text="Visión 2030" a={rv(t, s.from + 0.2)} />
-        <div style={{ marginTop: 36, fontSize: 72, fontWeight: 600, lineHeight: 1.08, letterSpacing: '-0.025em', color: COLORS.text, ...lift(rv(t, s.from + 0.6, 1.1)) }}>{v.title}</div>
+        <div style={{ marginTop: 36, fontSize: 72, fontWeight: 600, lineHeight: 1.08, letterSpacing: '-0.025em', color: COLORS.text, ...lift(rv(t, s.from + 0.6, 1.1)) }}><Rich text={v.title} /></div>
         <div style={{ marginTop: 32, fontSize: 30, fontWeight: 300, lineHeight: 1.45, color: COLORS.textSoft, maxWidth: 900, ...lift(rv(t, s.from + 1.4, 1.1)) }}>{v.body}</div>
       </div>
       <div style={{ position: 'absolute', left: M, top: 790, width: 1150 }}>

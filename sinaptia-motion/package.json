@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@fontsource/inter": "^5.1.0",
+    "@fontsource/playfair-display": "^5.2.5",
     "@fontsource/plus-jakarta-sans": "^5.2.5",
     "@fontsource/sora": "^5.2.5",
     "@remotion/cli": "4.0.548",

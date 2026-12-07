@@ -1,0 +1,526 @@
+"""Genera sinaptia-web/index.html a partir del HTML original de Sinaptia.
+
+Uso: python3 -I build/build_web.py <html_original> <index_salida>
+
+Cambios que aplica:
+- Tipografía: Nourd (textos y titulares) + Playfair Display cursiva para palabras de acento.
+- Video corporativo en el inicio (reproducción automática silenciada + "Activar sonido").
+- Banda de cifras con contadores y cinta de servicios en movimiento.
+- Correcciones de texto y normativas; módulo 11 del ERP (Gestión ambiental).
+- Párrafos justificados con división silábica en español.
+- Dinamismo: barra de progreso, menú activo según la sección, brillo que sigue el cursor
+  en tarjetas, inclinación 3D del video, parallax suave y destello en botones.
+"""
+import re
+import sys
+
+src, dst = sys.argv[1], sys.argv[2]
+s = open(src, encoding='utf-8').read()
+
+
+def rep(old, new, count=1):
+    global s
+    n = s.count(old)
+    assert n >= 1, ('no encontrado', old[:100])
+    s = s.replace(old, new) if count == 0 else s.replace(old, new, count)
+
+
+SANS = '"Nourd", "Helvetica Neue", Arial, sans-serif'
+
+# ───────────── 1. Tipografía: Nourd + cursiva de acento ─────────────
+rep('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap',
+    'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&display=swap')
+rep('"Manrope", sans-serif', SANS, 0)
+rep('"Sora", sans-serif', SANS, 0)
+assert 'Manrope' not in s and 'Sora' not in s
+
+# ───────────── 2. Correcciones de texto ─────────────
+FIXES = [
+    # Normativa: ISO 17001 no es una norma de sistema de gestión; la Res. 3100 de 2019 es de habilitación en salud.
+    ('>ISO 17001</span>', '>ISO 14001</span>'),
+    ('<h3 class="mt-5 text-lg font-bold">Sistema de gestión</h3>', '<h3 class="mt-5 text-lg font-bold">Gestión ambiental</h3>'),
+    ('Te acompañamos en la estructuración documental y operativa según los requisitos aplicables.',
+     'Estructuramos tu sistema de gestión ambiental: aspectos, impactos, requisitos legales y controles.'),
+    ('Estándares mínimos del SG-SST</h3>', 'Habilitación en salud</h3>'),
+    ('Evaluamos, planificamos y organizamos las evidencias del sistema de seguridad y salud.',
+     'Preparamos a tu IPS para cumplir las condiciones de habilitación, con evidencias organizadas y al día.'),
+    ('Implementamos el sistema con estándares, responsabilidades y seguimiento.',
+     'Implementamos el SG-SST con los estándares mínimos, responsables definidos y seguimiento continuo.'),
+    # Redacción
+    ('Cumplimiento normativo que sí aterriza a tu operación', 'Cumplimiento normativo que sí aterriza en tu operación'),
+    ('Ser el primer nombre que una empresa piensa cuando necesita ordenar su operación.',
+     'Ser el primer nombre en el que piensa una empresa cuando necesita ordenar su operación.'),
+    ('Escuchar, entender y acompañar hace que la implementación tenga impacto real.',
+     'Escuchar, entender y acompañar es lo que hace que la implementación tenga impacto real.'),
+    ('ayudémonos a encontrar el mejor camino', 'encontremos juntos el mejor camino'),
+    ('Entre mejor entendamos tu reto, mejor podremos proponerte una solución.',
+     'Cuanto mejor entendamos tu reto, más precisa será la solución que te propongamos.'),
+    ('Soporte continuo, ajustes a tus módulos y asesoría en el proceso según el módulo del ERP adquirido.',
+     'Soporte continuo, ajustes a tus módulos y asesoría en los procesos asociados a cada módulo contratado.'),
+    # Coherencia con el ERP de once módulos (incluye Gestión ambiental)
+    ('Cada uno de los diez módulos del ERP', 'Cada uno de los once módulos del ERP'),
+]
+for a, b in FIXES:
+    rep(a, b)
+
+# ───────────── 3. ERP: módulo 11 + celda de cierre ─────────────
+m = re.search(r'(<article class="reveal bg-foreground p-7[^"]*"[^>]*>(?:(?!</article>).)*?>Inventario</h3>.*?</article>)', s, re.S)
+assert m, 'artículo Inventario'
+inv = m.group(1)
+amb = (inv.replace('>Inventario</h3>', '>Gestión ambiental</h3>')
+          .replace('>10</span>', '>11</span>')
+          .replace('Diferencias entre lo que dice el sistema y lo que existe realmente.',
+                   'Aspectos ambientales, residuos y requisitos legales sin seguimiento.')
+          .replace('Controlamos entradas, salidas y existencias para mantener datos confiables.',
+                   'Registramos aspectos, impactos y controles ambientales, con evidencia lista para ISO 14001.'))
+assert amb != inv
+cta = ('<article class="reveal sv-erp-cta p-7" style="transition-delay:0ms">'
+       '<span class="sv-erp-cta-k">¿Otro proceso?</span>'
+       '<h3 class="text-xl font-bold">Lo desarrollamos <em class="sv-accent">a tu medida</em>.</h3>'
+       '<p class="mt-4 text-sm leading-6 text-background/70">Si tu operación necesita un módulo que no está en la lista, lo diseñamos e integramos con el resto del sistema.</p>'
+       '<a href="#contacto" class="sv-erp-cta-a">Cuéntanos tu proceso →</a></article>')
+s = s.replace(inv, inv + amb + cta, 1)
+
+# ───────────── 4. Acentos en cursiva en los titulares ─────────────
+def accent(full, word, close='</h2>'):
+    """Pone en cursiva `word` dentro del titular `full`."""
+    global s
+    old = '>' + full + close
+    assert s.count(old) == 1, ('titular', full)
+    s = s.replace(old, '>' + full.replace(word, f'<em class="sv-accent">{word}</em>', 1) + close)
+
+rep('Del caos operativo al <span class="text-gradient">control de tu negocio.</span>',
+    'Del caos operativo al <span class="text-gradient sv-accent-hero">control de tu negocio.</span>')
+accent('Convertimos el caos operativo en control.', 'control')
+accent('La plataforma tecnológica de referencia en Colombia.', 'referencia')
+accent('Nacimos en Barranquilla para transformar la Costa Caribe.', 'Costa Caribe')
+accent('Valores que se notan en cada solución', 'cada solución')
+accent('Partimos de tecnología creada por nosotros', 'por nosotros')
+accent('Un CRM hecho para tu tipo de negocio', 'tu tipo de negocio')
+accent('Tu sistema de gestión integral, sin papeles.', 'sin papeles')
+accent('Cumplimiento normativo que sí aterriza en tu operación', 'sí aterriza')
+accent('Cinco pasos para llegar a la mejor solución', 'mejor solución')
+accent('Organizaciones que confían en Sinaptia', 'confían')
+accent('Preguntas frecuentes', 'frecuentes')
+rep('Conoce a <span class="text-primary">LITA.</span>', 'Conoce a <span class="text-primary sv-accent">LITA.</span>')
+rep('Nosotros te ayudamos a construir la solución.</span>',
+    'Nosotros te ayudamos a construir la <em class="sv-accent">solución</em>.</span>')
+
+# ───────────── 5. Inicio: el video reemplaza la imagen ─────────────
+rep('lg:grid-cols-[1.02fr_.98fr]', 'lg:grid-cols-[1.02fr_.98fr] sv-hero-grid')
+pat = re.compile(r'<div class="reveal-scale relative" style="transition-delay:160ms">.*?Tecnología que se adapta a ti</p></div></div>', re.S)
+found = pat.findall(s)
+assert len(found) == 1, len(found)
+s = s.replace(found[0], '''<div class="reveal-scale relative sv-hero-media" style="transition-delay:160ms"><div class="animate-orbit absolute -right-8 -top-10 h-28 w-28 rounded-full border border-dashed border-primary/30"></div>
+<div class="sv-hero-glow" aria-hidden="true"></div>
+<div class="sv-hero-video shadow-soft" id="sv-tilt">
+<video id="sv-video" autoplay muted loop playsinline preload="auto" poster="media/sinaptia-video-poster.jpg" aria-label="Video corporativo de Sinaptia: quiénes somos y qué hacemos">
+<source src="media/sinaptia-corporativo.mp4" type="video/mp4">
+<track kind="captions" src="media/sinaptia-corporativo.es.vtt" srclang="es" label="Español">
+</video>
+<button type="button" class="sv-sound" id="sv-sound" aria-label="Activar sonido y reproducir desde el inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"></path><path d="M16 9a5 5 0 0 1 0 6"></path><path d="M19.4 18.4a9 9 0 0 0 0-12.8"></path></svg>Activar sonido</button>
+</div></div>''')
+
+# ───────────── 6. Banda de cifras + cinta de servicios ─────────────
+TAGS = ['CRM', 'ERP', 'Automatización', 'LITA · IA', 'ISO 9001', 'ISO 45001', 'ISO 14001', 'PESV',
+        'Plataformas educativas', 'Páginas web', 'Software a la medida']
+def track():
+    return ''.join(f'<span>{t}</span><i aria-hidden="true">✦</i>' for t in TAGS)
+band = f'''<section class="sv-band" aria-label="Sinaptia en cifras">
+<div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+<div class="sv-stats">
+<div class="sv-stat reveal"><b data-count="11">11</b><span>módulos en el ERP, <em class="sv-accent">una sola</em> base de datos</span></div>
+<div class="sv-stat reveal" style="transition-delay:90ms"><b data-count="6">6</b><span>sectores con CRM <em class="sv-accent">especializado</em></span></div>
+<div class="sv-stat reveal" style="transition-delay:180ms"><b data-count="8">8</b><span>frentes de asesoría <em class="sv-accent">normativa</em></span></div>
+<div class="sv-stat reveal" style="transition-delay:270ms"><b data-count="24" data-suffix="/7">24/7</b><span>atención con LITA, nuestra <em class="sv-accent">IA</em></span></div>
+</div>
+</div>
+<div class="sv-marquee" aria-hidden="true"><div class="sv-track">{track()}{track()}</div></div>
+</section>
+'''
+rep('<section id="nosotros"', band + '<section id="nosotros"')
+
+# ───────────── 7. Kickers con línea animada ─────────────
+s = s.replace('class="reveal text-xs font-bold uppercase tracking-[0.25em] text-primary"',
+              'class="reveal sv-kicker text-xs font-bold uppercase tracking-[0.25em] text-primary"')
+
+# ───────────── 8. Párrafos justificados ─────────────
+def justify(m):
+    cls, rest, inner = m.group(1), m.group(2), m.group(3)
+    text = re.sub(r'<[^>]+>', '', inner)
+    if len(text.strip()) < 70 or 'uppercase' in cls or 'sv-justify' in cls:
+        return m.group(0)
+    return f'<p class="{cls} sv-justify"{rest}>{inner}</p>'
+s = re.sub(r'<p class="([^"]*)"([^>]*)>((?:(?!</?p[ >]).)*?)</p>', justify, s, flags=re.S)
+
+# ───────────── 9. Estilos ─────────────
+CSS = '''
+<style>
+/* ── Tipografía: Nourd + Playfair Display cursiva ── */
+@font-face { font-family: "Nourd"; src: url("media/fonts/nourd_light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Nourd"; src: url("media/fonts/nourd_regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Nourd"; src: url("media/fonts/nourd_medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Nourd"; src: url("media/fonts/nourd_semi_bold.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+h1, h2, h3 { letter-spacing: -0.015em; }
+.sv-accent { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: -0.01em; }
+h1 .sv-accent-hero { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 600; letter-spacing: -0.02em;
+  background-size: 220% auto; animation: sv-shine 7s ease-in-out infinite alternate; padding-right: .06em; }
+h2 em.sv-accent { color: var(--primary); }
+#erp h2 em.sv-accent, .sv-erp-cta em.sv-accent { color: oklch(0.78 0.12 195); }
+@keyframes sv-shine { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+/* ── Párrafos justificados (división silábica en español) ── */
+.sv-justify { text-align: justify; text-justify: inter-word; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+.text-center .sv-justify, .sv-justify.text-center { text-align-last: center; }
+
+/* ── Barra de progreso de lectura ── */
+.sv-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70; transform-origin: 0 50%; transform: scaleX(0);
+  background: var(--gradient-brand); pointer-events: none; }
+
+/* ── Encabezado compacto y menú activo ── */
+header > div { transition: padding .3s ease; }
+header.sv-scrolled > div { padding-top: .6rem; padding-bottom: .6rem; }
+header nav a { position: relative; }
+header nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px; background: var(--primary);
+  transform: scaleX(0); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+header nav a.sv-active { color: var(--primary); }
+header nav a.sv-active::after, header nav a:hover::after { transform: scaleX(1); }
+
+/* ── Video del inicio ── */
+@media (min-width: 1024px) { .sv-hero-grid { grid-template-columns: .86fr 1.14fr; } }
+@media (max-width: 1023px) { .sv-hero-grid > :last-child { order: -1; } }
+.sv-hero-media { perspective: 1400px; }
+.sv-hero-glow { position: absolute; inset: 8% 6% -6%; border-radius: 2rem; background: var(--gradient-brand); filter: blur(48px); opacity: .32;
+  animation: sv-breathe 6s ease-in-out infinite; }
+@keyframes sv-breathe { 50% { opacity: .5; transform: scale(1.03); } }
+.sv-hero-video { position: relative; overflow: hidden; border-radius: 1.75rem; background: #02060C; border: 1px solid var(--border);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+.sv-hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #02060C; }
+.sv-sound { position: absolute; right: .9rem; top: .9rem; z-index: 2; display: inline-flex; align-items: center; gap: .5rem;
+  padding: .55rem 1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: rgba(2,6,12,.62);
+  color: #fff; font: 600 .8125rem/1 var(--font-sans); cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background .2s, transform .2s; animation: sv-pulse-ring 2.4s ease-out infinite; }
+@keyframes sv-pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(92,225,230,.45); } 100% { box-shadow: 0 0 0 14px rgba(92,225,230,0); } }
+.sv-sound:hover { background: var(--primary); transform: translateY(-1px); }
+.sv-sound:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.sv-sound svg { width: 1rem; height: 1rem; }
+.sv-sound[hidden] { display: none; }
+@media (max-width: 640px) { .sv-hero-video { border-radius: 1.1rem; } .sv-sound { right: .6rem; top: .6rem; padding: .45rem .8rem; } }
+
+/* ── Banda de cifras + cinta ── */
+.sv-band { position: relative; padding: 3.5rem 0 2.75rem; overflow: hidden; }
+.sv-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.sv-stat { display: flex; flex-direction: column; gap: .55rem; padding: 1.9rem 1.5rem; border-left: 1px solid var(--border); }
+.sv-stat:first-child { border-left: 0; padding-left: 0; }
+.sv-stat b { font-size: clamp(2.6rem, 4.6vw, 3.9rem); line-height: 1; font-weight: 600; letter-spacing: -0.03em;
+  background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.sv-stat span { font-size: .95rem; line-height: 1.45; color: var(--muted-foreground); max-width: 15rem; }
+.sv-stat span em { color: var(--foreground); }
+@media (max-width: 900px) {
+  .sv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sv-stat:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .sv-stat:nth-child(n+3) { border-top: 1px solid var(--border); }
+}
+.sv-marquee { margin-top: 2.25rem; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.sv-track { display: flex; width: max-content; align-items: center; gap: 2.2rem; animation: sv-marquee 42s linear infinite; }
+.sv-track span { font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 500; color: var(--foreground); white-space: nowrap; letter-spacing: -0.01em; }
+.sv-track span:nth-of-type(3n+2) { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: var(--primary); }
+.sv-track i { font-style: normal; font-size: .9rem; color: var(--primary); opacity: .7; }
+.sv-marquee:hover .sv-track { animation-play-state: paused; }
+@keyframes sv-marquee { to { transform: translateX(-50%); } }
+
+/* ── Kickers con línea ── */
+.sv-kicker { display: inline-flex; align-items: center; gap: .7rem; }
+.sv-kicker::before { content: ""; width: 0; height: 2px; border-radius: 2px; background: var(--gradient-brand); transition: width .9s .25s cubic-bezier(.2,.7,.2,1); }
+.sv-kicker.in::before { width: 1.9rem; }
+
+/* ── ERP: celda de cierre ── */
+.sv-erp-cta { position: relative; display: flex; flex-direction: column; justify-content: center;
+  background: linear-gradient(150deg, color-mix(in oklab, var(--primary) 28%, var(--foreground)) 0%, var(--foreground) 85%); }
+.sv-erp-cta-k { font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: oklch(0.78 0.12 195); margin-bottom: .9rem; }
+.sv-erp-cta-a { margin-top: 1.2rem; font-size: .875rem; font-weight: 600; color: oklch(0.85 0.1 195); }
+.sv-erp-cta-a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 1024px) { .sv-erp-cta { grid-column: span 1; } }
+
+/* ── Brillo que sigue el cursor en las tarjetas ── */
+.sv-spot { position: relative; isolation: isolate; }
+.sv-spot::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1; opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--primary) 16%, transparent), transparent 60%);
+  transition: opacity .35s ease; }
+.sv-spot:hover::before { opacity: 1; }
+
+/* ── Destello en botones ── */
+.sv-btn { position: relative; overflow: hidden; isolation: isolate; }
+.sv-btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.38), transparent); transform: skewX(-18deg); transition: left .7s ease; }
+.sv-btn:hover::after { left: 120%; }
+
+/* ── Movimiento reducido ── */
+@media (prefers-reduced-motion: reduce) {
+  .sv-track, .sv-hero-glow, h1 .sv-accent-hero, .sv-sound { animation: none !important; }
+  .sv-hero-video { transform: none !important; }
+  .sv-kicker::before { transition: none; }
+}
+</style>
+</head>'''
+rep('</head>', CSS)
+
+# ───────────── 10. Comportamiento ─────────────
+JS = '''<div class="sv-progress" aria-hidden="true"></div>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var header = document.querySelector('header');
+
+  /* Video del inicio */
+  var v = document.getElementById('sv-video'), b = document.getElementById('sv-sound');
+  if (v && b) {
+    var p = v.play(); if (p && p.catch) p.catch(function(){ v.controls = true; });
+    b.addEventListener('click', function(){ v.muted = false; v.loop = false; v.currentTime = 0; v.controls = true; v.play(); b.hidden = true; });
+    v.addEventListener('ended', function(){ v.muted = true; v.loop = true; v.controls = false; b.hidden = false; v.play(); });
+  }
+
+  /* Inclinación 3D del video según el cursor */
+  var tilt = document.getElementById('sv-tilt');
+  if (tilt && !reduce && window.matchMedia('(pointer: fine)').matches) {
+    var area = tilt.parentElement;
+    area.addEventListener('pointermove', function(e){
+      var r = area.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      tilt.style.setProperty('--ry', (x * 7).toFixed(2) + 'deg'); tilt.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
+    });
+    area.addEventListener('pointerleave', function(){ tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); });
+  }
+
+  /* Brillo que sigue el cursor */
+  document.querySelectorAll('main article, .module-card').forEach(function(el){
+    if (el.querySelector('.module-card')) return;
+    el.classList.add('sv-spot');
+    el.addEventListener('pointermove', function(e){
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* Destello en botones principales */
+  document.querySelectorAll('a.rounded-full, button.rounded-full').forEach(function(a){
+    if (/bg-gradient-brand|bg-primary|bg-foreground/.test(a.className)) a.classList.add('sv-btn');
+  });
+
+  /* Contadores */
+  function count(el){
+    var end = +el.getAttribute('data-count'), suf = el.getAttribute('data-suffix') || '';
+    if (reduce) { el.textContent = end + suf; return; }
+    var t0 = null, dur = 1400;
+    function step(t){ if (!t0) t0 = t; var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(end * e) + suf; if (k < 1) requestAnimationFrame(step); }
+    el.textContent = '0' + suf; requestAnimationFrame(step);
+  }
+  var nums = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { count(e.target); io.unobserve(e.target); } }); }, { threshold: .6 });
+    nums.forEach(function(n){ io.observe(n); });
+  }
+
+  /* Menú activo según la sección visible */
+  var links = [].slice.call(document.querySelectorAll('header nav a[href^="#"]'));
+  var map = {};
+  links.forEach(function(a){ var id = a.getAttribute('href').slice(1); if (id) (map[id] = map[id] || []).push(a); });
+  var alias = { crm: 'soluciones', erp: 'soluciones', asesorias: 'soluciones' };
+  var secs = [].slice.call(document.querySelectorAll('main section[id]'));
+
+  /* Progreso, encabezado, parallax y menú activo */
+  var bar = document.querySelector('.sv-progress');
+  var glows = reduce ? [] : [].slice.call(document.querySelectorAll('.animate-pulse-glow, .blur-3xl'));
+  var ticking = false;
+  function frame(){
+    ticking = false;
+    var y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
+    header.classList.toggle('sv-scrolled', y > 40);
+    glows.forEach(function(g, i){ g.style.translate = '0 ' + (y * (i % 2 ? .08 : -.06)).toFixed(1) + 'px'; });
+    var cur = null;
+    secs.forEach(function(sec){ if (sec.getBoundingClientRect().top < window.innerHeight * .35) cur = alias[sec.id] || sec.id; });
+    if (cur && !map[cur]) cur = null;
+    links.forEach(function(a){ a.classList.toggle('sv-active', cur !== null && a.getAttribute('href') === '#' + cur); });
+  }
+  window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  window.addEventListener('resize', frame);
+  frame();
+})();
+</script>
+</body>'''
+rep('</body>', JS)
+
+# ═════════════ Tendencias 2026 ═════════════
+
+# 11. Accesibilidad: enlace para saltar al contenido
+rep('<body>', '<body><a class="sv-skip" href="#contenido">Saltar al contenido</a>')
+rep('<main>', '<main id="contenido">')
+
+# 12. Modo oscuro: tema según la preferencia del sistema, con selector en el encabezado
+rep('<meta name="viewport"', '''<script>(function(){var t=null;try{t=localStorage.getItem('sv-theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.setAttribute('data-theme',t)})();</script>
+<meta name="color-scheme" content="light dark">
+<meta name="viewport"''')
+TOGGLE = ('<div class="sv-hdr-right"><button type="button" class="sv-theme" id="sv-theme" aria-label="Cambiar entre modo claro y oscuro">'
+          '<svg class="sv-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>'
+          '<svg class="sv-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>'
+          '</button>')
+rep('<a href="#contacto" class="hidden items-center gap-2 rounded-full bg-foreground', TOGGLE + '<a href="#contacto" class="hidden items-center gap-2 rounded-full bg-foreground')
+rep('</svg></a><button class="rounded-full border border-border p-2 lg:hidden"', '</svg></a></div><button class="rounded-full border border-border p-2 lg:hidden"')
+
+# 13. Formas orgánicas en el fondo del inicio
+rep('<div class="grid-bg absolute inset-0 opacity-60"></div>',
+    '<div class="grid-bg absolute inset-0 opacity-60"></div><div class="sv-blob sv-blob-a" aria-hidden="true"></div><div class="sv-blob sv-blob-b" aria-hidden="true"></div>')
+
+# 14. Personalización: el inicio se adapta al tipo de organización del visitante
+rep('<p class="reveal mt-6 max-w-xl', '<p id="sv-hero-copy" class="reveal mt-6 max-w-xl')
+m = re.search(r'(<p id="sv-hero-copy".*?</p>)', s, re.S)
+assert m
+s = s.replace(m.group(1), m.group(1) + '''<div class="sv-persona reveal" style="transition-delay:200ms" role="group" aria-label="Adapta el contenido a tu organización">
+<span class="sv-persona-k">Soy</span>
+<button type="button" data-p="empresa" aria-pressed="false">Empresa</button>
+<button type="button" data-p="educacion" aria-pressed="false">Colegio o universidad</button>
+<button type="button" data-p="salud" aria-pressed="false">IPS o salud</button>
+<button type="button" data-p="comercio" aria-pressed="false">Comercio o servicios</button>
+</div>''', 1)
+rep('<a href="#soluciones" class="bg-gradient-brand shadow-glow', '<a id="sv-hero-cta" href="#soluciones" class="bg-gradient-brand shadow-glow')
+
+CSS2 = '''
+<style>
+/* ── Accesibilidad ── */
+.sv-skip { position: fixed; left: 1rem; top: -4rem; z-index: 100; padding: .7rem 1.1rem; border-radius: .75rem; background: var(--primary);
+  color: var(--primary-foreground); font-weight: 600; transition: top .2s; }
+.sv-skip:focus { top: 1rem; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+/* ── Modo oscuro ── */
+[data-theme="dark"] { color-scheme: dark;
+  --background: oklch(0.17 0.035 255); --foreground: oklch(0.95 0.012 220);
+  --card: oklch(0.215 0.04 255); --card-foreground: oklch(0.95 0.012 220);
+  --popover: oklch(0.215 0.04 255); --popover-foreground: oklch(0.95 0.012 220);
+  --primary: oklch(0.74 0.13 195); --primary-foreground: oklch(0.17 0.035 255);
+  --secondary: oklch(0.205 0.04 252); --secondary-foreground: oklch(0.95 0.012 220);
+  --muted: oklch(0.205 0.04 252); --muted-foreground: oklch(0.74 0.03 240);
+  --accent: oklch(0.29 0.06 205); --accent-foreground: oklch(0.92 0.05 195);
+  --border: oklch(0.33 0.04 250); --input: oklch(0.38 0.04 250); --ring: oklch(0.74 0.13 195);
+  --gradient-brand: linear-gradient(120deg, oklch(0.76 0.13 195), oklch(0.68 0.15 235));
+  --shadow-soft: 0 24px 60px -30px rgba(0,0,0,.75); }
+/* Las secciones de contraste siguen oscuras (azul marino profundo) en modo oscuro */
+[data-theme="dark"] .bg-foreground { --foreground: oklch(0.235 0.055 252); --background: oklch(0.95 0.012 220); }
+[data-theme="dark"] #erp, [data-theme="dark"] footer { --foreground: oklch(0.135 0.03 255); }
+/* Botones de acción con contraste en modo oscuro */
+[data-theme="dark"] form button[type="submit"], [data-theme="dark"] header a.bg-foreground { background: var(--gradient-brand); color: var(--primary-foreground); }
+/* Los logos de clientes conservan su fondo claro */
+[data-theme="dark"] .module-card > div:first-child { background: oklch(0.97 0.005 220); }
+html, body, main, section, header, .glass, .module-card, article { transition: background-color .45s ease, border-color .45s ease, color .3s ease; }
+
+.sv-hdr-right { display: flex; align-items: center; gap: .75rem; }
+@media (max-width: 1023px) { .sv-hdr-right { margin-left: auto; margin-right: .6rem; } }
+.sv-theme { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--card); color: var(--foreground); cursor: pointer; transition: transform .3s, border-color .3s, color .3s; }
+.sv-theme:hover { border-color: var(--primary); color: var(--primary); transform: rotate(-18deg); }
+.sv-theme svg { width: 1.1rem; height: 1.1rem; grid-area: 1 / 1; transition: opacity .35s, transform .5s cubic-bezier(.2,.7,.2,1); }
+.sv-theme .sv-sun { opacity: 0; transform: rotate(-90deg) scale(.5); }
+[data-theme="dark"] .sv-theme .sv-sun { opacity: 1; transform: none; }
+[data-theme="dark"] .sv-theme .sv-moon { opacity: 0; transform: rotate(90deg) scale(.5); }
+
+/* ── Formas orgánicas ── */
+.sv-blob { position: absolute; pointer-events: none; filter: blur(2px); opacity: .5; background: var(--gradient-brand);
+  animation: sv-morph 18s ease-in-out infinite; }
+.sv-blob-a { width: 26rem; height: 26rem; right: -9rem; top: 8rem; opacity: .14; }
+.sv-blob-b { width: 18rem; height: 18rem; left: -7rem; bottom: -5rem; opacity: .1; animation-duration: 22s; animation-direction: reverse; }
+[data-theme="dark"] .sv-blob-a { opacity: .2; } [data-theme="dark"] .sv-blob-b { opacity: .14; }
+@keyframes sv-morph {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: rotate(0deg) translate(0, 0); }
+  33% { border-radius: 63% 37% 41% 59% / 57% 61% 39% 43%; transform: rotate(40deg) translate(-12px, 18px); }
+  66% { border-radius: 37% 63% 51% 49% / 34% 52% 48% 66%; transform: rotate(-25deg) translate(14px, -10px); }
+}
+
+/* ── Tipografía cinética del titular ── */
+.sv-w { display: inline-block; opacity: 0; transform: translateY(.55em) rotate(2deg); filter: blur(8px);
+  animation: sv-word .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 85ms + 150ms); }
+.sv-wg { opacity: 0; filter: blur(10px); animation: sv-wordg 1.1s ease forwards; animation-delay: calc(var(--i) * 85ms + 200ms); }
+@keyframes sv-word { to { opacity: 1; transform: none; filter: none; } }
+@keyframes sv-wordg { to { opacity: 1; filter: none; } }
+h1 .sv-accent-hero.sv-wg { animation: sv-wordg 1.1s ease forwards, sv-shine 7s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * 85ms + 200ms), 0s; }
+
+/* ── Personalización ── */
+.sv-persona { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1.5rem; }
+.sv-persona-k { font-size: .8rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted-foreground); margin-right: .25rem; }
+.sv-persona button { padding: .5rem .95rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--foreground);
+  font: 500 .85rem/1 var(--font-sans); cursor: pointer; transition: border-color .25s, background .25s, color .25s, transform .25s; }
+.sv-persona button:hover { border-color: var(--primary); transform: translateY(-1px); }
+.sv-persona button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+#sv-hero-copy { transition: opacity .3s ease, transform .3s ease; }
+#sv-hero-copy.sv-swap { opacity: 0 !important; transform: translateY(6px) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-blob { animation: none; }
+  .sv-w, .sv-wg { animation: none; opacity: 1; transform: none; filter: none; }
+}
+</style>
+</head>'''
+rep('</head>', CSS2)
+
+JS2 = '''<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+
+  /* Modo oscuro */
+  var tb = document.getElementById('sv-theme');
+  function syncTheme(){ var d = root.getAttribute('data-theme') === 'dark'; tb.setAttribute('aria-pressed', d); tb.title = d ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'; }
+  if (tb) { syncTheme(); tb.addEventListener('click', function(){
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', t); try { localStorage.setItem('sv-theme', t); } catch(e){} syncTheme(); }); }
+
+  /* Tipografía cinética del titular */
+  var h1 = document.querySelector('h1');
+  if (h1 && !reduce) {
+    var i = 0;
+    [].slice.call(h1.childNodes).forEach(function(n){
+      if (n.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        n.textContent.split(/(\\s+)/).forEach(function(w){
+          if (!w) return;
+          if (/^\\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+          var sp = document.createElement('span'); sp.className = 'sv-w'; sp.style.setProperty('--i', i++); sp.textContent = w; frag.appendChild(sp);
+        });
+        h1.replaceChild(frag, n);
+      } else if (n.nodeType === 1) { n.classList.add('sv-wg'); n.style.setProperty('--i', i++); }
+    });
+  }
+
+  /* Personalización según el tipo de organización */
+  var copy = document.getElementById('sv-hero-copy'), cta = document.getElementById('sv-hero-cta');
+  if (copy && cta) {
+    var base = { t: copy.textContent, l: cta.firstChild.textContent, h: cta.getAttribute('href') };
+    var P = {
+      empresa:   { t: 'Ordenamos tu gestión con un ERP de once módulos, asesoría en SST, calidad e ISO, y automatizaciones a la medida de tus procesos.', l: 'Conocer el ERP ', h: '#erp' },
+      educacion: { t: 'Cursos, calificaciones, matrícula y comunicación con acudientes en una sola plataforma educativa. También diseñamos la página web de tu institución.', l: 'Ver experiencias educativas ', h: '#clientes' },
+      salud:     { t: 'Te preparamos para la habilitación en salud y el SG-SST, y automatizamos la entrega de resultados de exámenes ocupacionales.', l: 'Ver asesorías ', h: '#asesorias' },
+      comercio:  { t: 'Un CRM pensado para tu sector —salones, spa, restaurantes o moda— con agenda, ventas y atención en un solo lugar, y LITA respondiendo las 24 horas.', l: 'Ver el CRM ', h: '#crm' }
+    };
+    var btns = [].slice.call(document.querySelectorAll('.sv-persona button'));
+    function apply(key){
+      var d = P[key] || base;
+      btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-p') === key); });
+      copy.classList.add('sv-swap');
+      setTimeout(function(){ copy.textContent = d.t; cta.firstChild.textContent = d.l; cta.setAttribute('href', d.h); copy.classList.remove('sv-swap'); }, reduce ? 0 : 280);
+      try { key ? localStorage.setItem('sv-persona', key) : localStorage.removeItem('sv-persona'); } catch(e){}
+    }
+    btns.forEach(function(b){ b.addEventListener('click', function(){ var k = b.getAttribute('data-p'); apply(b.getAttribute('aria-pressed') === 'true' ? null : k); }); });
+    var saved = null; try { saved = localStorage.getItem('sv-persona'); } catch(e){}
+    if (saved && P[saved]) apply(saved);
+  }
+})();
+</script>
+</body>'''
+rep('</body>', JS2)
+
+open(dst, 'w', encoding='utf-8').write(s)
+print('ok', len(s))

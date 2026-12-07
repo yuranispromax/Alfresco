@@ -29,7 +29,7 @@
     "tagline": "Tecnología · Consultoría · Inteligencia artificial"
   },
   "quienes": {
-    "title": "Tecnología y consultoría, hecha en Barranquilla.",
+    "title": "Tecnología y consultoría, hecha en *Barranquilla*.",
     "body": "Un mismo equipo que une software, inteligencia artificial y asesoría normativa para que las empresas decidan con datos.",
     "pillars": [
       { "name": "Software a la medida", "desc": "CRM, ERP y plataformas", "at": 11.3 },
@@ -46,7 +46,7 @@
     ]
   },
   "hacemos": {
-    "title": "Soluciones que convierten datos en decisiones",
+    "title": "Soluciones que convierten datos en *decisiones*",
     "services": [
       {
         "name": "Sinaptia CRM", "at": 29.6,
@@ -87,7 +87,7 @@
     ]
   },
   "metodo": {
-    "title": "Empezamos por entender tu operación.",
+    "title": "Empezamos por *entender* tu operación.",
     "steps": [
       { "name": "Diagnóstico", "desc": "Entendemos tus procesos y tus datos", "at": 66.6 },
       { "name": "Configuración", "desc": "Ajustamos la solución a tu medida", "at": 67.7 },
@@ -96,7 +96,7 @@
     ]
   },
   "vision": {
-    "title": "La plataforma tecnológica de referencia en Colombia.",
+    "title": "La plataforma tecnológica de *referencia* en Colombia.",
     "body": "Empresa barranquillera que impulsa la transformación digital de la Costa Caribe.",
     "values": ["Integridad", "Cercanía", "Rigor técnico", "Confidencialidad", "Impacto real"]
   },

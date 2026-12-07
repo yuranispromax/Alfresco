@@ -5,22 +5,39 @@ Página estática lista para publicar. Sube **la carpeta completa** (no solo el 
 ```
 sinaptia-web/
 ├── index.html                          ← página (imágenes ya incluidas dentro)
-└── media/
-    ├── sinaptia-corporativo.mp4        ← video corporativo 1080p (H.264 + AAC, inicio rápido)
-    ├── sinaptia-video-poster.jpg       ← portada del video
-    └── sinaptia-corporativo.es.vtt     ← subtítulos en español
+├── media/
+│   ├── sinaptia-corporativo.mp4        ← video corporativo 1080p (H.264 + AAC, inicio rápido)
+│   ├── sinaptia-video-poster.jpg       ← portada del video
+│   ├── sinaptia-corporativo.es.vtt     ← subtítulos en español
+│   └── fonts/nourd_*.woff2             ← tipografía Nourd (no se versiona en git: licencia)
+└── build/build_web.py                  ← genera index.html desde el HTML original
 ```
 
-## Qué cambió respecto al HTML original
-- **Tipografía:** Manrope + Sora → **Inter** en toda la página (titulares y textos).
-- **Video en el inicio:** reemplaza la imagen del encabezado y se reproduce solo al abrir la página (silenciado y en bucle, como exigen los navegadores). En celular aparece primero, arriba del titular.
-- **Botón "Activar sonido"** sobre el video: lo reinicia con voz y controles; al terminar vuelve al modo silencioso en bucle.
-- Subtítulos en español disponibles desde los controles del reproductor.
+## Diseño
+- **Tipografía:** Nourd (textos y titulares) + Playfair Display en cursiva para las palabras de acento.
+- **Video en el inicio:** se reproduce solo, silenciado y en bucle; "Activar sonido" lo reinicia con voz. En celular aparece primero.
+- **Párrafos justificados** con división silábica en español.
+
+## Tendencias 2026 aplicadas
+| Tendencia | En la página |
+|---|---|
+| Personalización | Selector "Soy: Empresa / Colegio o universidad / IPS o salud / Comercio o servicios" que adapta el texto y el botón del inicio (se recuerda en el navegador) |
+| Tipografía cinética | El titular entra palabra por palabra; el acento en cursiva tiene un brillo en movimiento |
+| Microinteracciones | Brillo que sigue el cursor en tarjetas, destello en botones, línea animada en los subtítulos de sección, contadores |
+| Modo oscuro | Sigue la preferencia del sistema; botón sol/luna en el encabezado |
+| Formas orgánicas | Manchas de color que cambian de forma en el fondo del inicio |
+| 3D | El video se inclina con el cursor |
+| Accesibilidad | Enlace "Saltar al contenido", foco visible, subtítulos, respeta "reducir movimiento" |
+| Rendimiento | Sin librerías externas; video optimizado (9 MB) con inicio rápido; fuentes woff2 |
+
+## Correcciones de contenido
+- **ISO 17001 → ISO 14001 (Gestión ambiental):** ISO 17001 no es una norma de sistema de gestión.
+- **Res. 3100:** es la norma de **habilitación en salud**, no de estándares mínimos del SG-SST (esos son la Res. 0312, que ya aparece en su propia tarjeta).
+- **ERP de once módulos:** se agregó *Gestión ambiental* (módulo 11), coherente con el video y la pregunta frecuente.
+- Redacción: "aterriza **en** tu operación", "el primer nombre **en el que piensa**", "**Cuanto** mejor entendamos tu reto", "encontremos juntos el mejor camino", entre otras.
 
 ## Probar en local
-Abre `index.html` en el navegador, o sirve la carpeta: `python3 -m http.server 8080` → http://localhost:8080
+`python3 -m http.server 8080` dentro de la carpeta → http://localhost:8080
 
-## Actualizar el video
-Reemplaza `media/sinaptia-corporativo.mp4` conservando el nombre. Para generarlo desde el proyecto Remotion:
-`cd ../sinaptia-motion && npm run render:corporativo`, y luego optimízalo para web:
-`ffmpeg -i out/sinaptia-corporativo-1920x1080-30fps.mp4 -c:v libx264 -crf 22 -preset slow -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart ../sinaptia-web/media/sinaptia-corporativo.mp4`
+## Regenerar
+`python3 -I build/build_web.py <html_original> index.html`

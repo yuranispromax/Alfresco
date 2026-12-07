@@ -43,10 +43,10 @@ export const LOGO = {
 };
 
 export const TYPE = {
-  /** Tipografía corporativa: Inter (igual que la web). */
-  family: 'Inter, system-ui, sans-serif',
-  display: 'Inter, system-ui, sans-serif',
-  body: 'Inter, system-ui, sans-serif',
+  /** Tipografía de marca: Nourd + Playfair Display cursiva de acento (igual que la web). */
+  family: '"Nourd", "Helvetica Neue", Arial, sans-serif',
+  display: '"Nourd", "Helvetica Neue", Arial, sans-serif',
+  body: '"Nourd", "Helvetica Neue", Arial, sans-serif',
   introSize: 50,
   wordSize: 96,
   sloganSize: 36,
