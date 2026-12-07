@@ -24,7 +24,7 @@ sinaptia-web/
 | Personalización | Selector "Soy: Empresa / Colegio o universidad / IPS o salud / Comercio o servicios" que adapta el texto y el botón del inicio (se recuerda en el navegador) |
 | Tipografía cinética | El titular entra palabra por palabra; el acento en cursiva tiene un brillo en movimiento |
 | Microinteracciones | Brillo que sigue el cursor en tarjetas, destello en botones, línea animada en los subtítulos de sección, contadores |
-| Modo oscuro | Sigue la preferencia del sistema; botón sol/luna en el encabezado |
+| Tema claro / oscuro | Selector "Claro · Oscuro" en el encabezado (solo iconos en móvil); arranca según el sistema y recuerda la elección |
 | Formas orgánicas | Manchas de color que cambian de forma en el fondo del inicio |
 | 3D | El video se inclina con el cursor |
 | Accesibilidad | Enlace "Saltar al contenido", foco visible, subtítulos, respeta "reducir movimiento" |

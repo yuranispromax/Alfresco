@@ -364,10 +364,11 @@ if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-schem
 document.documentElement.setAttribute('data-theme',t)})();</script>
 <meta name="color-scheme" content="light dark">
 <meta name="viewport"''')
-TOGGLE = ('<div class="sv-hdr-right"><button type="button" class="sv-theme" id="sv-theme" aria-label="Cambiar entre modo claro y oscuro">'
-          '<svg class="sv-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>'
-          '<svg class="sv-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>'
-          '</button>')
+TOGGLE = ('<div class="sv-hdr-right"><div class="sv-theme" id="sv-theme" role="radiogroup" aria-label="Tema de la página">'
+          '<span class="sv-theme-thumb" aria-hidden="true"></span>'
+          '<button type="button" role="radio" data-t="light" title="Tema claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>Claro</span></button>'
+          '<button type="button" role="radio" data-t="dark" title="Tema oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><span>Oscuro</span></button>'
+          '</div>')
 rep('<a href="#contacto" class="hidden items-center gap-2 rounded-full bg-foreground', TOGGLE + '<a href="#contacto" class="hidden items-center gap-2 rounded-full bg-foreground')
 rep('</svg></a><button class="rounded-full border border-border p-2 lg:hidden"', '</svg></a></div><button class="rounded-full border border-border p-2 lg:hidden"')
 
@@ -419,13 +420,17 @@ html, body, main, section, header, .glass, .module-card, article { transition: b
 
 .sv-hdr-right { display: flex; align-items: center; gap: .75rem; }
 @media (max-width: 1023px) { .sv-hdr-right { margin-left: auto; margin-right: .6rem; } }
-.sv-theme { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; border: 1px solid var(--border);
-  background: var(--card); color: var(--foreground); cursor: pointer; transition: transform .3s, border-color .3s, color .3s; }
-.sv-theme:hover { border-color: var(--primary); color: var(--primary); transform: rotate(-18deg); }
-.sv-theme svg { width: 1.1rem; height: 1.1rem; grid-area: 1 / 1; transition: opacity .35s, transform .5s cubic-bezier(.2,.7,.2,1); }
-.sv-theme .sv-sun { opacity: 0; transform: rotate(-90deg) scale(.5); }
-[data-theme="dark"] .sv-theme .sv-sun { opacity: 1; transform: none; }
-[data-theme="dark"] .sv-theme .sv-moon { opacity: 0; transform: rotate(90deg) scale(.5); }
+.sv-theme { position: relative; display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); }
+.sv-theme button { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: .4rem; padding: .42rem .8rem; border-radius: 999px;
+  font-size: .78rem; font-weight: 500; color: var(--muted-foreground); cursor: pointer; transition: color .3s; }
+.sv-theme button:hover { color: var(--foreground); }
+.sv-theme button[aria-checked="true"] { color: var(--primary-foreground); }
+.sv-theme button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.sv-theme svg { width: 1rem; height: 1rem; }
+.sv-theme-thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--gradient-brand);
+  box-shadow: 0 4px 14px -4px oklch(0.55 0.12 200 / .55); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+[data-theme="dark"] .sv-theme-thumb { transform: translateX(100%); }
+@media (max-width: 1023px) { .sv-theme button { padding: .45rem .55rem; } .sv-theme button span { display: none; } }
 
 /* ── Formas orgánicas ── */
 .sv-blob { position: absolute; pointer-events: none; filter: blur(2px); opacity: .5; background: var(--gradient-brand);
@@ -472,11 +477,17 @@ JS2 = '''<script>
   var root = document.documentElement;
 
   /* Modo oscuro */
-  var tb = document.getElementById('sv-theme');
-  function syncTheme(){ var d = root.getAttribute('data-theme') === 'dark'; tb.setAttribute('aria-pressed', d); tb.title = d ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'; }
-  if (tb) { syncTheme(); tb.addEventListener('click', function(){
-    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', t); try { localStorage.setItem('sv-theme', t); } catch(e){} syncTheme(); }); }
+  var tg = document.getElementById('sv-theme');
+  if (tg) {
+    var tbs = tg.querySelectorAll('button');
+    var syncTheme = function(){ var cur = root.getAttribute('data-theme');
+      tbs.forEach(function(b){ var on = b.getAttribute('data-t') === cur; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; }); };
+    var setTheme = function(t){ root.setAttribute('data-theme', t); try { localStorage.setItem('sv-theme', t); } catch(e){} syncTheme(); };
+    tbs.forEach(function(b){ b.addEventListener('click', function(){ setTheme(b.getAttribute('data-t')); }); });
+    tg.addEventListener('keydown', function(e){ if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(e.key) < 0) return; e.preventDefault();
+      var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; setTheme(t); tg.querySelector('[data-t="' + t + '"]').focus(); });
+    syncTheme();
+  }
 
   /* Tipografía cinética del titular */
   var h1 = document.querySelector('h1');
