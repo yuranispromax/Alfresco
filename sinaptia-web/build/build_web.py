@@ -522,5 +522,13 @@ JS2 = '''<script>
 </body>'''
 rep('</body>', JS2)
 
+# Foto del equipo: profesionales costeños en Barranquilla (río Magdalena y puente Pumarejo al fondo)
+import base64, os
+_team = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'media', 'equipo-barranquilla.webp')
+_b64 = base64.b64encode(open(_team, 'rb').read()).decode()
+s, _n = re.subn(r'<img src="data:image/webp;base64,[^"]+" alt="Equipo de profesionales colaborando con herramientas digitales"',
+                '<img src="data:image/webp;base64,' + _b64 + '" alt="Equipo de profesionales barranquilleros trabajando juntos frente a un computador, con el río Magdalena y el puente Pumarejo al fondo"', s)
+assert _n == 1, _n
+
 open(dst, 'w', encoding='utf-8').write(s)
 print('ok', len(s))
