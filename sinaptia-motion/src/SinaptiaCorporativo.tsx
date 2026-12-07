@@ -5,12 +5,12 @@
  */
 import React from 'react';
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { loadNourd } from './lib/fonts';
+import { loadBrandFont } from './lib/fonts';
 import { COLORS, LOGO, TYPE } from './config';
 import { clamp, rng, smooth } from './lib/math';
 import D from './corporate.json';
 
-loadNourd();
+loadBrandFont();
 
 export const CORP_DURATION = D.duration;
 
@@ -145,7 +145,7 @@ const Opening: React.FC<{ t: number }> = ({ t }) => {
   return (
     <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', opacity: out, fontFamily: F }}>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 34 }}>
-        <div style={{ fontWeight: 500, fontSize: 132, color: COLORS.text, letterSpacing: `${0.62 - 0.28 * w}em`, paddingLeft: `${0.62 - 0.28 * w}em`, opacity: w }}>{D.opening.wordmark}</div>
+        <div style={{ fontWeight: 600, fontSize: 124, color: COLORS.text, letterSpacing: `${0.62 - 0.28 * w}em`, paddingLeft: `${0.62 - 0.28 * w}em`, opacity: w }}>{D.opening.wordmark}</div>
         <div style={{ width: 640 * line, height: 2, background: `linear-gradient(90deg, transparent, ${CYAN}, transparent)` }} />
         <div style={{ fontSize: 28, letterSpacing: '0.18em', color: COLORS.textSoft, textTransform: 'uppercase', ...lift(tag, 12) }}>{D.opening.tagline}</div>
       </div>
@@ -162,8 +162,8 @@ const Quienes: React.FC<{ t: number }> = ({ t }) => {
     <AbsoluteFill style={{ opacity: o, fontFamily: F }}>
       <div style={{ position: 'absolute', left: M, top: 360, width: 940 }}>
         <Kicker n={1} text="Quiénes somos" a={rv(t, s.from + 0.2)} />
-        <div style={{ marginTop: 40, fontSize: 76, fontWeight: 500, lineHeight: 1.08, color: COLORS.text, letterSpacing: '-0.01em', ...lift(rv(t, s.from + 0.5, 1.1)) }}>{q.title}</div>
-        <div style={{ marginTop: 38, fontSize: 30, fontWeight: 300, lineHeight: 1.45, color: COLORS.textSoft, maxWidth: 820, ...lift(rv(t, s.from + 1.3, 1.1)) }}>{q.body}</div>
+        <div style={{ marginTop: 40, fontSize: 72, fontWeight: 600, lineHeight: 1.08, color: COLORS.text, letterSpacing: '-0.025em', ...lift(rv(t, s.from + 0.5, 1.1)) }}>{q.title}</div>
+        <div style={{ marginTop: 38, fontSize: 30, fontWeight: 300, lineHeight: 1.45, color: COLORS.textSoft, maxWidth: 900, ...lift(rv(t, s.from + 1.3, 1.1)) }}>{q.body}</div>
       </div>
       <div style={{ position: 'absolute', left: 1220, top: 400, width: 560, display: 'flex', flexDirection: 'column', gap: 46 }}>
         {q.pillars.map((p, i) => {
@@ -199,7 +199,7 @@ const Proposito: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ position: 'absolute', top: 250 }}>
         <Kicker n={2} text="Propósito" a={rv(t, s.from + 0.2)} />
       </div>
-      <div style={{ position: 'absolute', top: 340, width: 1640, textAlign: 'center', fontSize: 96, fontWeight: 500, lineHeight: 1.1, color: COLORS.text, letterSpacing: '-0.01em' }}>
+      <div style={{ position: 'absolute', top: 340, width: 1640, textAlign: 'center', fontSize: 92, fontWeight: 600, lineHeight: 1.1, color: COLORS.text, letterSpacing: '-0.03em' }}>
         <span style={{ ...lift(rv(t, s.from + 0.6, 1.0)), display: 'inline-block' }}>{p.lead}&nbsp;</span>
         {p.words.map((w, i) => {
           const a = rv(t, w.at, 0.7);
@@ -251,7 +251,7 @@ const Hacemos: React.FC<{ t: number }> = ({ t }) => {
     <AbsoluteFill style={{ opacity: o, fontFamily: F }}>
       <div style={{ position: 'absolute', left: M, top: 170 }}>
         <Kicker n={3} text="Qué hacemos" a={rv(t, s.from + 0.2)} />
-        <div style={{ marginTop: 26, fontSize: 52, fontWeight: 500, color: COLORS.text, ...lift(rv(t, s.from + 0.5)) }}>{D.hacemos.title}</div>
+        <div style={{ marginTop: 26, fontSize: 50, fontWeight: 600, letterSpacing: '-0.02em', color: COLORS.text, ...lift(rv(t, s.from + 0.5)) }}>{D.hacemos.title}</div>
       </div>
       {/* Índice de servicios */}
       <div style={{ position: 'absolute', left: M, top: 380, width: 600 }}>
@@ -289,7 +289,7 @@ const Hacemos: React.FC<{ t: number }> = ({ t }) => {
           return (
             <div key={i} style={{ position: 'absolute', inset: 0, padding: '52px 56px', opacity: a, transform: `translateX(${(1 - a) * 24}px)` }}>
               <div style={{ fontSize: 18, letterSpacing: '0.24em', color: CYAN, textTransform: 'uppercase' }}>Solución {String(i + 1).padStart(2, '0')}</div>
-              <div style={{ marginTop: 18, fontSize: 58, fontWeight: 500, color: COLORS.text, width: w, lineHeight: 1.05 }}>{x.name}</div>
+              <div style={{ marginTop: 18, fontSize: 54, fontWeight: 600, letterSpacing: '-0.025em', color: COLORS.text, width: w, lineHeight: 1.05 }}>{x.name}</div>
               <div style={{ marginTop: 18, fontSize: 30, fontWeight: 300, color: COLORS.textSoft, width: w, lineHeight: 1.35 }}>{x.desc}</div>
               <div style={{ marginTop: 30, display: 'flex', flexWrap: 'wrap', gap: 10, width: w }}>
                 {x.tags.map((g, k) => (
@@ -328,7 +328,7 @@ const Metodo: React.FC<{ t: number }> = ({ t }) => {
     <AbsoluteFill style={{ opacity: o, fontFamily: F }}>
       <div style={{ position: 'absolute', left: M, top: 250, width: 1200 }}>
         <Kicker n={4} text="Cómo trabajamos" a={rv(t, s.from + 0.2)} />
-        <div style={{ marginTop: 34, fontSize: 72, fontWeight: 500, color: COLORS.text, lineHeight: 1.08, ...lift(rv(t, s.from + 0.5, 1.1)) }}>{D.metodo.title}</div>
+        <div style={{ marginTop: 34, fontSize: 68, fontWeight: 600, letterSpacing: '-0.025em', color: COLORS.text, lineHeight: 1.08, ...lift(rv(t, s.from + 0.5, 1.1)) }}>{D.metodo.title}</div>
       </div>
       <div style={{ position: 'absolute', left: M, top: y, width: xs[3] - M, height: 2, background: `${COLORS.textSoft}26` }}>
         <div style={{ width: `${line * 100}%`, height: 2, background: CYAN }} />
@@ -361,7 +361,7 @@ const Vision: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ position: 'absolute', left: M - 10, top: 150, fontSize: 380, fontWeight: 600, color: 'transparent', WebkitTextStroke: `2px ${CYAN}`, opacity: 0.16 * rv(t, s.from + 0.2, 1.5), letterSpacing: '-0.02em', lineHeight: 1 }}>2030</div>
       <div style={{ position: 'absolute', left: M, top: 280, width: 1150 }}>
         <Kicker n={5} text="Visión 2030" a={rv(t, s.from + 0.2)} />
-        <div style={{ marginTop: 36, fontSize: 76, fontWeight: 500, lineHeight: 1.08, color: COLORS.text, ...lift(rv(t, s.from + 0.6, 1.1)) }}>{v.title}</div>
+        <div style={{ marginTop: 36, fontSize: 72, fontWeight: 600, lineHeight: 1.08, letterSpacing: '-0.025em', color: COLORS.text, ...lift(rv(t, s.from + 0.6, 1.1)) }}>{v.title}</div>
         <div style={{ marginTop: 32, fontSize: 30, fontWeight: 300, lineHeight: 1.45, color: COLORS.textSoft, maxWidth: 900, ...lift(rv(t, s.from + 1.4, 1.1)) }}>{v.body}</div>
       </div>
       <div style={{ position: 'absolute', left: M, top: 790, width: 1150 }}>

@@ -1,24 +1,16 @@
-/** Tipografía de marca Nourd (archivos en public/fonts/). */
-import { continueRender, delayRender, staticFile } from 'remotion';
-
-const WEIGHTS: [string, number][] = [
-  ['nourd_light.ttf', 300],
-  ['nourd_regular.ttf', 400],
-  ['nourd_medium.ttf', 500],
-  ['nourd_semi_bold.ttf', 600],
-];
+/** Tipografía corporativa: Inter (misma familia que la página web). */
+import { continueRender, delayRender } from 'remotion';
+import '@fontsource/inter/300.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
 
 let loaded = false;
-export function loadNourd() {
+export function loadBrandFont() {
   if (loaded || typeof document === 'undefined') return;
   loaded = true;
-  const handle = delayRender('Cargando Nourd');
-  Promise.all(
-    WEIGHTS.map(([file, weight]) => {
-      const f = new FontFace('Nourd', `url(${staticFile(`fonts/${file}`)}) format('truetype')`, { weight: String(weight) });
-      return f.load().then((ff) => document.fonts.add(ff));
-    }),
-  )
+  const handle = delayRender('Cargando Inter');
+  Promise.all([300, 400, 500, 600].map((w) => document.fonts.load(`${w} 40px Inter`)))
     .then(() => continueRender(handle))
     .catch((e) => { console.error(e); continueRender(handle); });
 }

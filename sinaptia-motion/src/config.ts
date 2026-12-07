@@ -43,10 +43,10 @@ export const LOGO = {
 };
 
 export const TYPE = {
-  /** Tipografía de marca: Nourd (public/fonts/). */
-  family: '"Nourd", Inter, system-ui, sans-serif',
-  display: '"Nourd", Inter, system-ui, sans-serif',
-  body: '"Nourd", Inter, system-ui, sans-serif',
+  /** Tipografía corporativa: Inter (igual que la web). */
+  family: 'Inter, system-ui, sans-serif',
+  display: 'Inter, system-ui, sans-serif',
+  body: 'Inter, system-ui, sans-serif',
   introSize: 50,
   wordSize: 96,
   sloganSize: 36,
