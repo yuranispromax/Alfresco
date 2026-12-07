@@ -13,8 +13,9 @@ sinaptia-web/
 
 ## Qué cambió respecto al HTML original
 - **Tipografía:** Manrope + Sora → **Inter** en toda la página (titulares y textos).
-- **Nueva sección "Conócenos"** (`#video`) entre el inicio y "Nosotros", con el video corporativo, portada y subtítulos.
-- **Botón "Ver video"** en el inicio y enlace **Video** en el menú (también en el menú móvil).
+- **Video en el inicio:** reemplaza la imagen del encabezado y se reproduce solo al abrir la página (silenciado y en bucle, como exigen los navegadores). En celular aparece primero, arriba del titular.
+- **Botón "Activar sonido"** sobre el video: lo reinicia con voz y controles; al terminar vuelve al modo silencioso en bucle.
+- Subtítulos en español disponibles desde los controles del reproductor.
 
 ## Probar en local
 Abre `index.html` en el navegador, o sirve la carpeta: `python3 -m http.server 8080` → http://localhost:8080
