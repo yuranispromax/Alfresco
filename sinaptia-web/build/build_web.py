@@ -276,7 +276,12 @@ JS = '''<div class="sv-progress" aria-hidden="true"></div>
   /* Video del inicio */
   var v = document.getElementById('sv-video'), b = document.getElementById('sv-sound');
   if (v && b) {
-    var p = v.play(); if (p && p.catch) p.catch(function(){ v.controls = true; });
+    v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
+    var kick = function(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); };
+    kick(); v.addEventListener('canplay', kick, { once: true });
+    ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(function(ev){
+      window.addEventListener(ev, function(){ if (v.paused && v.muted) kick(); }, { once: true, passive: true }); });
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden && v.paused && v.muted) kick(); });
     b.addEventListener('click', function(){ v.muted = false; v.loop = false; v.currentTime = 0; v.controls = true; v.play(); b.hidden = true; });
     v.addEventListener('ended', function(){ v.muted = true; v.loop = true; v.controls = false; b.hidden = false; v.play(); });
   }
