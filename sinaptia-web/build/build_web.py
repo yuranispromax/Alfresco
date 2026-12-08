@@ -546,5 +546,9 @@ s, _n = re.subn(r'<img src="data:image/webp;base64,[^"]+" alt="Equipo de profesi
                 '<img src="data:image/webp;base64,' + _b64 + '" alt="Equipo de profesionales barranquilleros trabajando juntos frente a un computador, con el río Magdalena y el puente Pumarejo al fondo"', s)
 assert _n == 1, _n
 
+# Nube flotante sobre la foto del equipo: no repetir el titular "Nacimos en Barranquilla"
+rep('<p class="text-xs text-muted-foreground">Nacimos en</p><p class="mt-1 font-display font-bold">Barranquilla, Colombia</p>',
+    '<p class="text-xs text-muted-foreground">Tecnología hecha en</p><p class="mt-1 font-display font-bold">La Puerta de Oro de Colombia</p>')
+
 open(dst, 'w', encoding='utf-8').write(s)
 print('ok', len(s))
