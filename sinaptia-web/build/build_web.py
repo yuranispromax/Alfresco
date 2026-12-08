@@ -740,6 +740,54 @@ X_CSS = '''<style>
 </body>'''
 rep('</body>', X_CSS)
 
+# ───────────── 16. Paleta del logo: azul cobalto + cian eléctrico + acento mango ─────────────
+# Logo: azul #003B6F, cian #5CE1E6, blanco. Se reemplaza el verde azulado genérico.
+for _old, _new in [('oklch(0.78 0.12 195 / .14)', 'rgb(92 225 230 / .13)'), ('oklch(0.78 0.12 195)', '#5CE1E6'),
+                   ('oklch(0.85 0.1 195)', '#8EEBEF'), ('oklch(0.76 0.13 195)', '#5CE1E6'), ('oklch(0.74 0.13 195)', '#5CE1E6'),
+                   ('oklch(0.55 0.12 200 / .55)', 'rgb(11 99 206 / .4)')]:
+    s = s.replace(_old, _new)
+PALETA = '''<style>
+/* ── Paleta: base neutra y cálida + azul del logo como color de marca + coral/mango como acento ──
+   Azul logo #003B6F · cian logo #5CE1E6 · tinta #18212D · arena #FAF7F2 · coral #C8471F · mango #FFB547 */
+:root, [data-theme="light"] {
+  --sv-azul: #003B6F; --sv-azul-vivo: #0A55A3; --sv-cian: #5CE1E6; --sv-coral: #C8471F; --sv-mango: #FFB547; --sv-mango-hover: #FFC46B;
+  --background: #FAF7F2; --foreground: #18212D; --card: #FFFFFF; --card-foreground: #18212D; --popover: #FFFFFF; --popover-foreground: #18212D;
+  --primary: #0A55A3; --primary-foreground: #FFFFFF; --secondary: #F2EDE5; --secondary-foreground: #18212D;
+  --muted: #F2EDE5; --muted-foreground: #5E6672; --accent: #FDEBDD; --accent-foreground: #18212D;
+  --border: #E7E0D5; --input: #DAD2C5; --ring: #0A55A3; --navy: #003B6F;
+  --gradient-brand: linear-gradient(120deg, #003B6F 0%, #0A6FC2 100%);
+}
+[data-theme="dark"] {
+  --sv-coral: #FF8460;
+  --background: #11161D; --foreground: #EEE9E2; --card: #19212B; --card-foreground: #EEE9E2; --popover: #19212B; --popover-foreground: #EEE9E2;
+  --primary: #5CE1E6; --primary-foreground: #0B2340; --secondary: #19212B; --secondary-foreground: #EEE9E2;
+  --muted: #19212B; --muted-foreground: #A7AFBA; --accent: #2A2420; --accent-foreground: #FFD9C7;
+  --border: #2A333F; --input: #343E4B; --ring: #5CE1E6;
+  --gradient-brand: linear-gradient(120deg, #4C9BF0 0%, #5CE1E6 100%);
+}
+/* Bloques oscuros en tinta; el azul del logo queda reservado para ERP y LITA */
+.bg-foreground { --primary: #5CE1E6; --primary-foreground: #0B2340; --ring: #5CE1E6; }
+[data-theme="dark"] .bg-foreground { --foreground: #1E2731; --background: #EEE9E2; }
+[data-theme="dark"] footer { --foreground: #0B0F14; }
+#erp, #lita > div.bg-foreground { --foreground: #003B6F; }
+[data-theme="dark"] #erp, [data-theme="dark"] #lita > div.bg-foreground { --foreground: #002C54; }
+/* Acentos editoriales en coral: etiquetas de sección, palabras en cursiva y numeración */
+.sv-kicker, em.sv-accent, .sv-x-n, .sv-x-tag { color: var(--sv-coral) !important; }
+.sv-kicker::before, .sv-kicker::after { background: var(--sv-coral) !important; }
+.bg-foreground .sv-kicker, .bg-foreground em.sv-accent, .bg-foreground .sv-x-n, .bg-foreground .sv-x-tag, #erp .sv-kicker { color: var(--sv-mango) !important; }
+.bg-foreground .sv-kicker::before, .bg-foreground .sv-kicker::after { background: var(--sv-mango) !important; }
+.sv-neural { color: #0A55A3; } .sv-neural-soft { color: #5CE1E6; }
+[data-theme="dark"] .sv-neural { color: #5CE1E6; }
+/* Llamadas a la acción principales en mango */
+header a[href="#contacto"].bg-foreground, form button[type="submit"], #erp a.bg-primary,
+[data-theme="dark"] header a[href="#contacto"].bg-foreground, [data-theme="dark"] form button[type="submit"] {
+  background: var(--sv-mango) !important; color: #18212D !important; box-shadow: 0 10px 28px -12px rgb(255 181 71 / .8); }
+header a[href="#contacto"].bg-foreground:hover, form button[type="submit"]:hover, #erp a.bg-primary:hover { background: var(--sv-mango-hover) !important; }
+.sv-band b { color: var(--sv-azul); } [data-theme="dark"] .sv-band b { color: var(--sv-cian); }
+</style>
+</head>'''
+rep('</head>', PALETA)
+
 # Foto del equipo: profesionales costeños en Barranquilla (río Magdalena y puente Pumarejo al fondo)
 import base64, os
 _team = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'media', 'equipo-barranquilla.webp')

@@ -17,7 +17,7 @@ Empresa de **Barranquilla, Colombia** ("Orgullosamente barranquilleros"): tecnol
 ## Identidad visual
 - **Tipografía:** **Nourd** (textos y titulares) + **Playfair Display cursiva** para palabras de acento (`*palabra*` en el video, `<em class="sv-accent">` en la web).
 - Nourd tiene derechos reservados (Alfredo Marco Pradil): **se necesita licencia web** antes de publicar. Sus archivos `.ttf/.woff2` **no se versionan**; hay que subirlos de nuevo en cada entorno (`sinaptia-motion/public/fonts/nourd_*.ttf`, `sinaptia-web/media/fonts/nourd_*.woff2`).
-- Colores: azul marino (texto/fondos invertidos) + verde azulado (primario) + degradado de marca.
+- Colores: el azul del logo **combina, no domina**. Base arena `#FAF7F2` + tinta `#18212D`; azul logo `#003B6F` / azul vivo `#0A55A3` para marca, ERP y LITA; cian `#5CE1E6` sobre oscuro; coral `#C8471F` en etiquetas y cursivas; mango `#FFB547` en botones principales. Paleta en el paso 16 de `build_web.py`. (El video aún usa el verde azulado anterior.)
 
 ## `sinaptia-web/` · sitio web
 - `index.html` se **genera**: `python3 -I sinaptia-web/build/build_web.py sinaptia-web/build/sinaptia-original.html sinaptia-web/index.html`. No editar `index.html` a mano: todo cambio va en `build_web.py` (reemplazos exactos con `rep()` que verifican que el texto exista).

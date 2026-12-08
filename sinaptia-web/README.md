@@ -18,6 +18,15 @@ sinaptia-web/
 - **Video en el inicio:** se reproduce solo, silenciado y en bucle; "Activar sonido" lo reinicia con voz. En celular aparece primero.
 - **Párrafos justificados** con división silábica en español.
 
+## Paleta
+| Uso | Color |
+|---|---|
+| Marca (logo, ERP, LITA, botón principal) | Azul del logo `#003B6F` / azul vivo `#0A55A3` |
+| Detalles sobre fondos oscuros | Cian del logo `#5CE1E6` |
+| Base | Arena `#FAF7F2`, tinta `#18212D` (no todo azul) |
+| Acento editorial (etiquetas, cursivas, numeración) | Coral `#C8471F` |
+| Llamadas a la acción (Contáctanos, demo, enviar) | Mango `#FFB547` con texto tinta |
+
 ## Tendencias 2026 aplicadas
 | Tendencia | En la página |
 |---|---|

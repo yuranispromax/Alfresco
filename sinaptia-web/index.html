@@ -4212,7 +4212,7 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 h1 .sv-accent-hero { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 600; letter-spacing: -0.02em;
   background-size: 220% auto; animation: sv-shine 7s ease-in-out infinite alternate; padding-right: .06em; }
 h2 em.sv-accent { color: var(--primary); }
-#erp h2 em.sv-accent, .sv-erp-cta em.sv-accent { color: oklch(0.78 0.12 195); }
+#erp h2 em.sv-accent, .sv-erp-cta em.sv-accent { color: #5CE1E6; }
 @keyframes sv-shine { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 
 /* ── Párrafos justificados (división silábica en español) ── */
@@ -4284,8 +4284,8 @@ header nav a.sv-active::after, header nav a:hover::after { transform: scaleX(1);
 /* ── ERP: celda de cierre ── */
 .sv-erp-cta { position: relative; display: flex; flex-direction: column; justify-content: center;
   background: linear-gradient(150deg, color-mix(in oklab, var(--primary) 28%, var(--foreground)) 0%, var(--foreground) 85%); }
-.sv-erp-cta-k { font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: oklch(0.78 0.12 195); margin-bottom: .9rem; }
-.sv-erp-cta-a { margin-top: 1.2rem; font-size: .875rem; font-weight: 600; color: oklch(0.85 0.1 195); }
+.sv-erp-cta-k { font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #5CE1E6; margin-bottom: .9rem; }
+.sv-erp-cta-a { margin-top: 1.2rem; font-size: .875rem; font-weight: 600; color: #8EEBEF; }
 .sv-erp-cta-a:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (min-width: 1024px) { .sv-erp-cta { grid-column: span 1; } }
 
@@ -4323,12 +4323,12 @@ header nav a.sv-active::after, header nav a:hover::after { transform: scaleX(1);
   --background: oklch(0.17 0.035 255); --foreground: oklch(0.95 0.012 220);
   --card: oklch(0.215 0.04 255); --card-foreground: oklch(0.95 0.012 220);
   --popover: oklch(0.215 0.04 255); --popover-foreground: oklch(0.95 0.012 220);
-  --primary: oklch(0.74 0.13 195); --primary-foreground: oklch(0.17 0.035 255);
+  --primary: #5CE1E6; --primary-foreground: oklch(0.17 0.035 255);
   --secondary: oklch(0.205 0.04 252); --secondary-foreground: oklch(0.95 0.012 220);
   --muted: oklch(0.205 0.04 252); --muted-foreground: oklch(0.74 0.03 240);
   --accent: oklch(0.29 0.06 205); --accent-foreground: oklch(0.92 0.05 195);
-  --border: oklch(0.33 0.04 250); --input: oklch(0.38 0.04 250); --ring: oklch(0.74 0.13 195);
-  --gradient-brand: linear-gradient(120deg, oklch(0.76 0.13 195), oklch(0.68 0.15 235));
+  --border: oklch(0.33 0.04 250); --input: oklch(0.38 0.04 250); --ring: #5CE1E6;
+  --gradient-brand: linear-gradient(120deg, #5CE1E6, oklch(0.68 0.15 235));
   --shadow-soft: 0 24px 60px -30px rgba(0,0,0,.75); }
 /* Las secciones de contraste siguen oscuras (azul marino profundo) en modo oscuro */
 [data-theme="dark"] .bg-foreground { --foreground: oklch(0.235 0.055 252); --background: oklch(0.95 0.012 220); }
@@ -4349,7 +4349,7 @@ html, body, main, section, header, .glass, .module-card, article { transition: b
 .sv-theme button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .sv-theme svg { width: 1rem; height: 1rem; }
 .sv-theme-thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--gradient-brand);
-  box-shadow: 0 4px 14px -4px oklch(0.55 0.12 200 / .55); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+  box-shadow: 0 4px 14px -4px rgb(11 99 206 / .4); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
 [data-theme="dark"] .sv-theme-thumb { transform: translateX(100%); }
 @media (max-width: 1023px) { .sv-theme button { padding: .45rem .55rem; } .sv-theme button span { display: none; } }
 
@@ -4388,6 +4388,45 @@ h1 .sv-accent-hero.sv-wg { animation: sv-wordg 1.1s ease forwards, sv-shine 7s e
   .sv-blob { animation: none; }
   .sv-w, .sv-wg { animation: none; opacity: 1; transform: none; filter: none; }
 }
+</style>
+<style>
+/* ── Paleta: base neutra y cálida + azul del logo como color de marca + coral/mango como acento ──
+   Azul logo #003B6F · cian logo #5CE1E6 · tinta #18212D · arena #FAF7F2 · coral #C8471F · mango #FFB547 */
+:root, [data-theme="light"] {
+  --sv-azul: #003B6F; --sv-azul-vivo: #0A55A3; --sv-cian: #5CE1E6; --sv-coral: #C8471F; --sv-mango: #FFB547; --sv-mango-hover: #FFC46B;
+  --background: #FAF7F2; --foreground: #18212D; --card: #FFFFFF; --card-foreground: #18212D; --popover: #FFFFFF; --popover-foreground: #18212D;
+  --primary: #0A55A3; --primary-foreground: #FFFFFF; --secondary: #F2EDE5; --secondary-foreground: #18212D;
+  --muted: #F2EDE5; --muted-foreground: #5E6672; --accent: #FDEBDD; --accent-foreground: #18212D;
+  --border: #E7E0D5; --input: #DAD2C5; --ring: #0A55A3; --navy: #003B6F;
+  --gradient-brand: linear-gradient(120deg, #003B6F 0%, #0A6FC2 100%);
+}
+[data-theme="dark"] {
+  --sv-coral: #FF8460;
+  --background: #11161D; --foreground: #EEE9E2; --card: #19212B; --card-foreground: #EEE9E2; --popover: #19212B; --popover-foreground: #EEE9E2;
+  --primary: #5CE1E6; --primary-foreground: #0B2340; --secondary: #19212B; --secondary-foreground: #EEE9E2;
+  --muted: #19212B; --muted-foreground: #A7AFBA; --accent: #2A2420; --accent-foreground: #FFD9C7;
+  --border: #2A333F; --input: #343E4B; --ring: #5CE1E6;
+  --gradient-brand: linear-gradient(120deg, #4C9BF0 0%, #5CE1E6 100%);
+}
+/* Bloques oscuros en tinta; el azul del logo queda reservado para ERP y LITA */
+.bg-foreground { --primary: #5CE1E6; --primary-foreground: #0B2340; --ring: #5CE1E6; }
+[data-theme="dark"] .bg-foreground { --foreground: #1E2731; --background: #EEE9E2; }
+[data-theme="dark"] footer { --foreground: #0B0F14; }
+#erp, #lita > div.bg-foreground { --foreground: #003B6F; }
+[data-theme="dark"] #erp, [data-theme="dark"] #lita > div.bg-foreground { --foreground: #002C54; }
+/* Acentos editoriales en coral: etiquetas de sección, palabras en cursiva y numeración */
+.sv-kicker, em.sv-accent, .sv-x-n, .sv-x-tag { color: var(--sv-coral) !important; }
+.sv-kicker::before, .sv-kicker::after { background: var(--sv-coral) !important; }
+.bg-foreground .sv-kicker, .bg-foreground em.sv-accent, .bg-foreground .sv-x-n, .bg-foreground .sv-x-tag, #erp .sv-kicker { color: var(--sv-mango) !important; }
+.bg-foreground .sv-kicker::before, .bg-foreground .sv-kicker::after { background: var(--sv-mango) !important; }
+.sv-neural { color: #0A55A3; } .sv-neural-soft { color: #5CE1E6; }
+[data-theme="dark"] .sv-neural { color: #5CE1E6; }
+/* Llamadas a la acción principales en mango */
+header a[href="#contacto"].bg-foreground, form button[type="submit"], #erp a.bg-primary,
+[data-theme="dark"] header a[href="#contacto"].bg-foreground, [data-theme="dark"] form button[type="submit"] {
+  background: var(--sv-mango) !important; color: #18212D !important; box-shadow: 0 10px 28px -12px rgb(255 181 71 / .8); }
+header a[href="#contacto"].bg-foreground:hover, form button[type="submit"]:hover, #erp a.bg-primary:hover { background: var(--sv-mango-hover) !important; }
+.sv-band b { color: var(--sv-azul); } [data-theme="dark"] .sv-band b { color: var(--sv-cian); }
 </style>
 </head>
 <body><a class="sv-skip" href="#contenido">Saltar al contenido</a>
@@ -4629,14 +4668,14 @@ h1 .sv-accent-hero.sv-wg { animation: sv-wordg 1.1s ease forwards, sv-shine 7s e
   -webkit-mask-image: linear-gradient(100deg, transparent 30%, #000 68%); mask-image: linear-gradient(100deg, transparent 30%, #000 68%); opacity: .75; }
 .sv-has-neural { position: relative; overflow: hidden; }
 .sv-has-neural > .mx-auto { position: relative; z-index: 1; }
-.sv-neural-soft { color: oklch(0.78 0.12 195); opacity: .45;
+.sv-neural-soft { color: #5CE1E6; opacity: .45;
   -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 35%, #000 85%); mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 35%, #000 85%); }
 
 /* ── Explorador CRM / ERP ── */
 .sv-x { --x-line: color-mix(in oklch, currentColor 13%, transparent); --x-mute: color-mix(in oklch, currentColor 62%, transparent);
   --x-panel: var(--card); --x-hi: var(--primary); --x-hi-soft: color-mix(in oklch, var(--primary) 12%, transparent);
   display: grid; gap: 1.5rem; align-items: stretch; }
-#erp .sv-x { --x-panel: color-mix(in oklch, currentColor 5%, transparent); --x-hi: oklch(0.78 0.12 195); --x-hi-soft: oklch(0.78 0.12 195 / .14); }
+#erp .sv-x { --x-panel: color-mix(in oklch, currentColor 5%, transparent); --x-hi: #5CE1E6; --x-hi-soft: rgb(92 225 230 / .13); }
 @media (min-width: 1024px) { .sv-x { grid-template-columns: minmax(16rem, 21rem) 1fr; gap: 2.5rem; } }
 .sv-x-list { display: flex; flex-direction: column; border-top: 1px solid var(--x-line); }
 .sv-x-list button { position: relative; display: grid; grid-template-columns: 2.4rem 1fr; align-items: center; gap: .5rem; text-align: left;
