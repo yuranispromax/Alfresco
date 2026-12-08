@@ -40,4 +40,4 @@ sinaptia-web/
 `python3 -m http.server 8080` dentro de la carpeta → http://localhost:8080
 
 ## Regenerar
-`python3 -I build/build_web.py <html_original> index.html`
+`python3 -I build/build_web.py build/sinaptia-original.html index.html` (el HTML original está en `build/`)
