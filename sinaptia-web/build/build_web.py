@@ -1001,6 +1001,186 @@ rep('</body>', EXTRA)
 # El pie ya no repite el lema (ahora va grande arriba)
 rep('Conectamos personas, datos y decisiones para convertir el caos operativo en control.</p>',
     'Tecnología, consultoría e inteligencia artificial hechas en Barranquilla para toda la Costa Caribe.</p>')
+# ───────────── 18. NEO guía el Proceso · Antes/después deslizable · "Disponibles ahora" · franjas caribeñas ─────────────
+import base64 as _b64, os as _os
+_here = _os.path.dirname(_os.path.abspath(__file__))
+NEO = 'data:image/webp;base64,' + _b64.b64encode(open(_os.path.join(_here, '..', 'media', 'neo.webp'), 'rb').read()).decode()
+
+# 18a. Proceso: línea de avance ligada al scroll, NEO camina sobre ella y comenta cada paso
+rep('<div class="relative mt-16 grid gap-6 md:grid-cols-5"><div class="absolute left-[10%] right-[10%] top-7 hidden h-px bg-border md:block"></div>',
+    '<div class="relative mt-16 grid gap-6 md:grid-cols-5 sv-pr" data-pr><div class="sv-pr-track" aria-hidden="true"><i class="sv-pr-fill"></i>'
+    f'<div class="sv-pr-neo"><span class="sv-pr-say" data-say>¡Empecemos escuchando!</span><img src="{NEO}" alt="" width="151" height="440"></div></div>')
+for _k in range(1, 6):
+    rep(f'border border-primary/30 bg-card font-display text-sm font-bold text-primary shadow-soft">0{_k}</div>',
+        f'border border-primary/30 bg-card font-display text-sm font-bold text-primary shadow-soft sv-pr-dot">0{_k}</div>')
+
+# 18b. Antes / después: "Así se ve hoy" vs "Así se ve con Sinaptia" (todo en HTML, sin imágenes)
+def _chaos():
+    rows = [('Cliente', 'Tel', 'Cita', 'Pagó?'), ('María P.', '300 45..', 'mar 3pm', 'SI'), ('maria perez', '3004561', 'MAR 3PM ??', ''),
+            ('Carlos', '#¡REF!', 'jue', 'debe 50'), ('Ana (nueva)', '', 'vie 10', 'sí'), ('Pedido 233', 'ver whatsapp', '', '#N/D')]
+    t = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows)
+    return (f'<div class="sv-ba-chaos"><div class="sv-ba-xls"><div class="sv-ba-tab">clientes_FINAL_v3(2).xlsx</div><table>{t}</table></div>'
+            '<div class="sv-ba-note n1">llamar a Carlos!!! (otra vez)</div><div class="sv-ba-note n2">¿quién tiene el inventario actualizado?</div>'
+            '<div class="sv-ba-wa"><b>Grupo Ventas</b><span>¿Alguien anotó el pedido de ayer? 😩</span><span>Lo tengo en una foto…</span></div>'
+            '<div class="sv-ba-err">⚠ 3 versiones del mismo archivo</div></div>')
+def _control():
+    bars = ''.join(f'<i style="height:{h}%"></i>' for h in (38, 52, 47, 63, 58, 74, 81))
+    return ('<div class="sv-ba-ctrl"><div class="sv-ba-hd"><b>Panel de gestión</b><span>Hoy · actualizado al instante</span></div>'
+            '<div class="sv-ba-kpis"><div><small>Citas hoy</small><b>12</b><em>2 por confirmar</em></div><div><small>Ventas semana</small><b>+18 %</b><em>vs. semana anterior</em></div>'
+            '<div><small>Cartera al día</small><b>94 %</b><em>3 pagos pendientes</em></div></div>'
+            f'<div class="sv-ba-row"><div class="sv-ba-chart"><small>Ventas por día</small><div class="sv-ba-bars">{bars}</div></div>'
+            '<div class="sv-ba-lita"><span>LITA</span>Envié recordatorio a las 2 citas sin confirmar ✓</div></div></div>')
+BA = ('<section class="py-20 sm:py-24 sv-ba-sec" aria-labelledby="sv-ba-h"><div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">'
+      '<div class="mx-auto max-w-3xl text-center"><p class="reveal sv-kicker text-xs font-bold uppercase tracking-[0.25em] text-primary">Del caos al control</p>'
+      '<h2 id="sv-ba-h" class="reveal mt-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Desliza y mira la diferencia</h2>'
+      '<p class="reveal mt-5 text-lg leading-8 text-muted-foreground">La misma operación: hoy repartida entre archivos y chats; con Sinaptia, en un solo lugar.</p></div>'
+      '<div class="sv-ba reveal-scale" data-ba style="--x:50%">'
+      f'<div class="sv-ba-pane sv-ba-before">{_chaos()}<span class="sv-ba-lab">Hoy</span></div>'
+      f'<div class="sv-ba-pane sv-ba-after">{_control()}<span class="sv-ba-lab sv-ba-lab-r">Con Sinaptia</span></div>'
+      '<div class="sv-ba-handle" aria-hidden="true"><span>‹ ›</span></div>'
+      '<input type="range" min="0" max="100" value="50" class="sv-ba-range" aria-label="Comparar: deslizar entre la operación de hoy y con Sinaptia"></div>'
+      '</div></section>')
+rep('<section id="nosotros"', '<!--sv-ba-->' + '<section id="nosotros"')
+_i = s.find('</section>', s.find('<section id="nosotros"')) + len('</section>')
+s = s[:_i] + BA + s[_i:]
+s = s.replace('<!--sv-ba-->', '', 1)
+
+# 18c. "Disponibles ahora" con la hora de Barranquilla (UTC−5)
+rep('<p class="text-xs font-bold uppercase tracking-[0.25em] text-primary">Hablemos de tu reto</p>',
+    '<p class="text-xs font-bold uppercase tracking-[0.25em] text-primary">Hablemos de tu reto</p>'
+    '<p class="sv-open" data-open hidden><i aria-hidden="true"></i><span data-open-t></span></p>')
+
+# 18d. Franjas con patrón caribeño (zigzag inspirado en el tejido del sombrero vueltiao)
+GRECA = '<div class="sv-greca" aria-hidden="true"></div>'
+rep('<section id="diagnostico"', GRECA + '<section id="diagnostico"')
+rep('<footer class="bg-foreground pb-8 pt-16 text-background">', GRECA + '<footer class="bg-foreground pb-8 pt-16 text-background">')
+
+EXTRA18 = '''<style>
+/* ── Proceso con NEO ── */
+@media (min-width: 768px) {
+  .sv-pr { padding-top: 12.25rem; margin-top: 2.5rem !important; }
+  .sv-pr-track { position: absolute; left: 10%; right: 10%; top: calc(12.25rem + 1.75rem); height: 2px; background: var(--border); }
+  .sv-pr-fill { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--sv-coral), var(--sv-mango)); }
+  .sv-pr-neo { position: absolute; bottom: 1.9rem; left: calc(var(--p, 0) * 100%); transform: translateX(-50%); width: 4.3rem; transition: left .12s linear; }
+  .sv-pr-neo img { width: 100%; height: auto; filter: drop-shadow(0 12px 14px rgb(24 33 45 / .25)); animation: sv-walk .9s ease-in-out infinite; animation-play-state: var(--walk, paused); }
+  .sv-pr-say { position: absolute; bottom: calc(100% + .5rem); left: 50%; transform: translateX(-50%); white-space: nowrap; padding: .45rem .8rem; border-radius: .9rem;
+    background: var(--card); border: 1px solid var(--border); font-size: .8rem; font-weight: 600; box-shadow: 0 10px 24px -14px rgb(24 33 45 / .5); }
+  .sv-pr-say::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--card); }
+}
+@media (max-width: 767px) { .sv-pr-track { display: none; } }
+@keyframes sv-walk { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-3px) rotate(1deg); } }
+.sv-pr-dot { transition: background-color .4s, color .4s, border-color .4s, transform .4s; }
+.sv-pr article.on .sv-pr-dot { background: var(--sv-coral); color: #fff; border-color: var(--sv-coral); transform: scale(1.08); }
+
+/* ── Antes / después ── */
+.sv-ba { position: relative; margin-top: 3rem; height: clamp(24rem, 42vw, 31rem); border-radius: 2rem; overflow: hidden; border: 1px solid var(--border);
+  box-shadow: 0 40px 80px -50px rgb(24 33 45 / .5); user-select: none; touch-action: pan-y; }
+.sv-ba-pane { position: absolute; inset: 0; }
+.sv-ba-after { clip-path: inset(0 0 0 var(--x)); }
+.sv-ba-lab { position: absolute; top: 1rem; left: 1rem; padding: .35rem .8rem; border-radius: 999px; font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  background: #18212D; color: #fff; }
+.sv-ba-lab-r { left: auto; right: 1rem; background: var(--sv-mango); color: #18212D; }
+.sv-ba-handle { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgb(24 33 45 / .15); pointer-events: none; }
+.sv-ba-handle span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%;
+  background: #fff; color: #18212D; font-weight: 700; box-shadow: 0 8px 20px -6px rgb(24 33 45 / .5); }
+.sv-ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.sv-ba-range:focus-visible + * , .sv-ba:focus-within .sv-ba-handle span { outline: 3px solid var(--sv-mango); outline-offset: 2px; }
+/* caos */
+.sv-ba-chaos { position: absolute; inset: 0; background: #ECE7DE; color: #333; font-family: Arial, sans-serif; overflow: hidden; }
+.sv-ba-xls { position: absolute; left: 5%; top: 14%; width: min(34rem, 80%); background: #fff; border: 1px solid #c9c9c9; transform: rotate(-1.5deg); box-shadow: 0 6px 16px rgb(0 0 0 / .12); }
+.sv-ba-tab { background: #217346; color: #fff; font-size: .72rem; padding: .3rem .6rem; }
+.sv-ba-xls table { width: 100%; border-collapse: collapse; font-size: .78rem; }
+.sv-ba-xls td { border: 1px solid #d9d9d9; padding: .3rem .45rem; white-space: nowrap; }
+.sv-ba-xls tr:first-child td { background: #f2f2f2; font-weight: 700; }
+.sv-ba-xls tr:nth-child(3) td { background: #fff3b0; } .sv-ba-xls tr:nth-child(4) td:nth-child(2), .sv-ba-xls tr:nth-child(6) td:nth-child(4) { color: #c00; font-weight: 700; }
+.sv-ba-note { position: absolute; padding: .8rem; width: 10.5rem; font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: .82rem; line-height: 1.3; box-shadow: 0 6px 12px rgb(0 0 0 / .15); }
+.sv-ba-note.n1 { background: #FFF07A; right: 30%; top: 8%; transform: rotate(5deg); }
+.sv-ba-note.n2 { background: #FFB0C8; left: 8%; bottom: 8%; transform: rotate(-4deg); }
+.sv-ba-wa { position: absolute; right: 5%; bottom: 10%; width: 14rem; padding: .7rem; border-radius: .8rem; background: #E7FFDB; font-size: .78rem; display: grid; gap: .35rem; box-shadow: 0 6px 14px rgb(0 0 0 / .14); transform: rotate(2deg); }
+.sv-ba-wa span { background: #fff; padding: .35rem .5rem; border-radius: .5rem; }
+.sv-ba-err { position: absolute; right: 6%; top: 40%; background: #fff; border-left: 4px solid #c00; padding: .5rem .7rem; font-size: .78rem; font-weight: 700; color: #c00; box-shadow: 0 6px 14px rgb(0 0 0 / .12); }
+/* control */
+.sv-ba-ctrl { position: absolute; inset: 0; padding: clamp(1.25rem, 3vw, 2.4rem); padding-top: 3.6rem; background: linear-gradient(160deg, #003B6F, #0A2747); color: #fff; display: flex; flex-direction: column; gap: 1rem; }
+.sv-ba-hd { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; }
+.sv-ba-hd b { font-size: 1.3rem; } .sv-ba-hd span { font-size: .78rem; color: #8EEBEF; }
+.sv-ba-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.sv-ba-kpis div { padding: .9rem 1rem; border-radius: 1rem; background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .12); }
+.sv-ba-kpis small { display: block; font-size: .72rem; color: rgb(255 255 255 / .65); }
+.sv-ba-kpis b { display: block; margin-top: .2rem; font-size: clamp(1.3rem, 2.6vw, 2rem); color: #5CE1E6; }
+.sv-ba-kpis em { font-style: normal; font-size: .72rem; color: var(--sv-mango); }
+.sv-ba-row { flex: 1; display: grid; grid-template-columns: 1.6fr 1fr; gap: .8rem; min-height: 0; }
+.sv-ba-chart { padding: .9rem 1rem; border-radius: 1rem; background: rgb(255 255 255 / .06); display: flex; flex-direction: column; }
+.sv-ba-chart small { font-size: .72rem; color: rgb(255 255 255 / .65); }
+.sv-ba-bars { flex: 1; display: flex; align-items: flex-end; gap: 6%; padding-top: .6rem; }
+.sv-ba-bars i { flex: 1; border-radius: .35rem .35rem 0 0; background: linear-gradient(#5CE1E6, #0A55A3); }
+.sv-ba-lita { align-self: end; padding: .9rem 1rem; border-radius: 1rem; background: #5CE1E6; color: #002A50; font-size: .86rem; font-weight: 500; line-height: 1.45; }
+.sv-ba-lita span { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .16em; margin-bottom: .25rem; }
+@media (max-width: 640px) {
+  .sv-ba-kpis { grid-template-columns: 1fr 1fr; } .sv-ba-kpis div:nth-child(3) { display: none; }
+  .sv-ba-row { grid-template-columns: 1fr; } .sv-ba-chart { display: none; }
+  .sv-ba-wa, .sv-ba-err { display: none; } .sv-ba-note.n1 { right: 6%; top: auto; bottom: 30%; }
+}
+
+/* ── Disponibles ahora ── */
+.sv-open { margin-top: .9rem; display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .85rem; border-radius: 999px; background: var(--card); border: 1px solid var(--border);
+  font-size: .82rem; font-weight: 500; }
+.sv-open i { width: 8px; height: 8px; border-radius: 50%; background: #2BB673; box-shadow: 0 0 0 0 rgb(43 182 115 / .6); animation: sv-ping 2s infinite; }
+.sv-open.off i { background: var(--sv-mango); animation: none; }
+@keyframes sv-ping { 70% { box-shadow: 0 0 0 8px rgb(43 182 115 / 0); } 100% { box-shadow: 0 0 0 0 rgb(43 182 115 / 0); } }
+
+/* ── Franja caribeña ── */
+.sv-greca { height: 14px; background-repeat: repeat-x; background-size: 28px 14px; opacity: .9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 14 7 0l7 14 7-14 7 14' fill='none' stroke='%23C8471F' stroke-width='2'/%3E%3Cpath d='M3.5 14 7 7l3.5 7M17.5 14 21 7l3.5 7' fill='%23FFB547'/%3E%3C/svg%3E"); }
+[data-theme="dark"] .sv-greca { opacity: .7; }
+@media (prefers-reduced-motion: reduce) { .sv-pr-neo img, .sv-open i { animation: none; } .sv-pr-neo { transition: none; } }
+</style>
+<script>
+(function(){
+  /* Proceso: avance ligado al scroll */
+  var pr = document.querySelector('[data-pr]');
+  if (pr) {
+    var arts = [].slice.call(pr.querySelectorAll('article')), say = pr.querySelector('[data-say]'), last = -1, walkT;
+    var LINES = ['¡Empecemos escuchando!', 'Ahora entendemos tu operación.', 'Te propongo el mejor camino.', '¡Manos a la obra!', 'Y me quedo contigo.'];
+    function upd(){
+      var r = pr.getBoundingClientRect(), vh = window.innerHeight;
+      var t = r.top + (window.innerWidth >= 768 ? 196 : 0), p = Math.min(1, Math.max(0, (vh * .85 - t) / (vh * .55)));
+      pr.style.setProperty('--p', p.toFixed(3));
+      var idx = Math.min(arts.length - 1, Math.floor(p * arts.length * .999));
+      arts.forEach(function(a, k){ a.classList.toggle('on', p > 0 && k <= idx); });
+      if (idx !== last && say) { last = idx; say.textContent = LINES[idx]; }
+      pr.style.setProperty('--walk', 'running'); clearTimeout(walkT); walkT = setTimeout(function(){ pr.style.setProperty('--walk', 'paused'); }, 220);
+    }
+    window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+  }
+
+  /* Antes / después */
+  document.querySelectorAll('[data-ba]').forEach(function(ba){
+    var rg = ba.querySelector('input'); function set(v){ ba.style.setProperty('--x', v + '%'); }
+    rg.addEventListener('input', function(){ set(rg.value); });
+    var hinted = false, io = 'IntersectionObserver' in window && new IntersectionObserver(function(es){
+      if (es[0].isIntersecting && !hinted && !matchMedia('(prefers-reduced-motion: reduce)').matches) { hinted = true; var t0 = performance.now();
+        (function f(t){ var k = Math.min(1, (t - t0) / 1600), v = 50 + Math.sin(k * Math.PI * 2) * 18 * (1 - k); set(v); rg.value = v; if (k < 1) requestAnimationFrame(f); })(t0); } }, { threshold: .5 });
+    io && io.observe(ba);
+  });
+
+  /* Disponibles ahora (hora de Barranquilla, UTC−5) */
+  var op = document.querySelector('[data-open]');
+  if (op) {
+    function tick(){
+      var now = new Date(), co = new Date(now.getTime() + now.getTimezoneOffset() * 60000 - 5 * 3600000);
+      var d = co.getDay(), h = co.getHours() + co.getMinutes() / 60, open = (d >= 1 && d <= 5 && h >= 8 && h < 18) || (d === 6 && h >= 8 && h < 12);
+      var hora = co.toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' });
+      op.classList.toggle('off', !open);
+      op.querySelector('[data-open-t]').textContent = open ? 'Disponibles ahora · Barranquilla, ' + hora : 'Fuera de horario (' + hora + ') · te respondemos a primera hora';
+      op.hidden = false;
+    }
+    tick(); setInterval(tick, 30000);
+  }
+})();
+</script>
+</body>'''
+rep('</body>', EXTRA18)
+
 # Foto del equipo: profesionales costeños en Barranquilla (río Magdalena y puente Pumarejo al fondo)
 import base64, os
 _team = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'media', 'equipo-barranquilla.webp')
