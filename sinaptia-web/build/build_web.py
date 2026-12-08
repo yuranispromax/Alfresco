@@ -332,7 +332,7 @@ JS = '''<div class="sv-progress" aria-hidden="true"></div>
   var links = [].slice.call(document.querySelectorAll('header nav a[href^="#"]'));
   var map = {};
   links.forEach(function(a){ var id = a.getAttribute('href').slice(1); if (id) (map[id] = map[id] || []).push(a); });
-  var alias = { crm: 'soluciones', erp: 'soluciones', asesorias: 'soluciones' };
+  var alias = { crm: 'soluciones', erp: 'soluciones', asesorias: 'soluciones', diagnostico: 'proceso' };
   var secs = [].slice.call(document.querySelectorAll('main section[id]'));
 
   /* Progreso, encabezado, parallax y menú activo */
@@ -701,7 +701,10 @@ X_CSS = '''<style>
   /* Red neuronal: nodos que flotan, conexiones y pulsos que viajan entre ellos */
   document.querySelectorAll('canvas[data-neural]').forEach(function(cv){
     var ctx = cv.getContext('2d'); if (!ctx) return;
-    var W, H, dpr, nodes = [], pulses = [], run = false, raf, color = '#0aa', frame = 0, LINK = 150;
+    var W, H, dpr, nodes = [], pulses = [], run = false, raf, color = '#0aa', frame = 0, LINK = 150, mx = -9999, my = -9999, MR = 190;
+    var host = cv.parentElement;
+    host.addEventListener('pointermove', function(e){ if (e.pointerType !== 'mouse') return; var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+    host.addEventListener('pointerleave', function(){ mx = my = -9999; });
     function readColor(){ color = getComputedStyle(cv).color || color; }
     function size(){ var r = cv.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -713,6 +716,9 @@ X_CSS = '''<style>
       for (var i = 0; i < nodes.length; i++) for (var j = i + 1; j < nodes.length; j++) {
         var a = nodes[i], b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
         if (d < LINK) { ctx.globalAlpha = (1 - d / LINK) * .32; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
+      if (mx > -999) { ctx.lineWidth = 1; for (i = 0; i < nodes.length; i++) { var q = nodes[i], dm = Math.hypot(q.x - mx, q.y - my);
+        if (dm < MR) { ctx.globalAlpha = (1 - dm / MR) * .6; ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(mx, my); ctx.stroke(); } }
+        ctx.globalAlpha = .9; ctx.beginPath(); ctx.arc(mx, my, 3, 0, 6.283); ctx.fill(); ctx.lineWidth = .8; }
       for (i = 0; i < nodes.length; i++) { ctx.globalAlpha = .55; ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, nodes[i].r, 0, 6.283); ctx.fill(); }
       for (i = pulses.length - 1; i >= 0; i--) { var p = pulses[i]; p.t += .012;
         if (p.t >= 1) { pulses.splice(i, 1); continue; }
@@ -722,7 +728,8 @@ X_CSS = '''<style>
       ctx.globalAlpha = 1; }
     function step(){
       frame++; if (frame % 90 === 0) readColor();
-      nodes.forEach(function(n){ n.x += n.vx; n.y += n.vy; if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20; if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20; });
+      nodes.forEach(function(n){ if (mx > -999) { var dx = mx - n.x, dy = my - n.y, d2 = dx * dx + dy * dy; if (d2 < MR * MR && d2 > 900) { n.x += dx * .004; n.y += dy * .004; } }
+        n.x += n.vx; n.y += n.vy; if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20; if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20; });
       if (pulses.length < 6 && Math.random() < .05) { var a = nodes[Math.random() * nodes.length | 0], best = null, bd = LINK;
         nodes.forEach(function(b){ if (b === a) return; var d = Math.hypot(a.x - b.x, a.y - b.y); if (d < bd && Math.random() < .5) { bd = d; best = b; } });
         if (best) pulses.push({ a: a, b: best, t: 0 }); }
@@ -788,6 +795,212 @@ header a[href="#contacto"].bg-foreground:hover, form button[type="submit"]:hover
 </head>'''
 rep('</head>', PALETA)
 
+# ───────────── 17. Diagnóstico interactivo · LITA conversando · lema del logo en el pie ─────────────
+WA = '573108198920'
+
+# 17a. Diagnóstico "¿Qué tan ordenada está tu operación?" (antes de Proceso)
+DIAG_Q = [
+    ('¿Dónde viven hoy tus clientes, citas o pedidos?', 'crm',
+     [('En un sistema que todo el equipo usa', 0), ('Entre Excel, WhatsApp y correos', 2), ('En cuadernos o en la memoria de alguien', 3)]),
+    ('¿Cómo controlas inventario, compras o nómina?', 'erp',
+     [('Con un sistema integrado', 0), ('Con hojas de cálculo separadas', 2), ('A mano, cada quien a su manera', 3)]),
+    ('Si mañana llega una auditoría (ISO, SST o habilitación), ¿encuentras las evidencias?', 'norma',
+     [('Sí, en minutos', 0), ('Sí, pero nos toma días', 2), ('No sabría por dónde empezar', 3)]),
+    ('¿Cuánto tiempo se va cada semana en tareas repetitivas: copiar datos, reportes, recordatorios?', 'auto',
+     [('Menos de 2 horas', 0), ('Entre 2 y 10 horas', 2), ('Más de 10 horas', 3)]),
+]
+def _diag_steps():
+    out = []
+    for i, (q, area, opts) in enumerate(DIAG_Q, 1):
+        btns = ''.join(f'<button type="button" class="sv-dg-opt" data-area="{area}" data-score="{sc}"><span class="sv-dg-dot" aria-hidden="true"></span>{t}</button>' for t, sc in opts)
+        out.append(f'<fieldset class="sv-dg-step" data-step="{i}"{"" if i == 1 else " hidden"}><legend class="sv-dg-q">{q}</legend><div class="sv-dg-opts">{btns}</div></fieldset>')
+    return ''.join(out)
+DIAG = f'''<section id="diagnostico" class="scroll-mt-24 py-24 sm:py-28 sv-dg-sec"><div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+<div class="sv-dg-grid">
+<div class="sv-dg-intro reveal-left"><p class="sv-kicker text-xs font-bold uppercase tracking-[0.25em] text-primary">Diagnóstico en 1 minuto</p>
+<h2 class="mt-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">¿Qué tan ordenada está tu operación?</h2>
+<p class="mt-5 text-lg leading-8 text-muted-foreground">Responde cuatro preguntas y te decimos por dónde empezar. Sin registros ni formularios largos.</p>
+<ul class="sv-dg-ul"><li>4 preguntas</li><li>Resultado inmediato</li><li>Lo recibes por WhatsApp si quieres</li></ul></div>
+<div class="sv-dg-card reveal-right" data-diag aria-live="polite">
+<div class="sv-dg-top"><span class="sv-dg-count">Pregunta <b data-n>1</b> de {len(DIAG_Q)}</span><button type="button" class="sv-dg-back" data-back hidden>← Atrás</button></div>
+<div class="sv-dg-prog" aria-hidden="true"><i data-prog></i></div>
+{_diag_steps()}
+<div class="sv-dg-res" data-res hidden>
+<p class="sv-dg-k">Tu resultado</p><h3 class="sv-dg-level" data-level></h3>
+<div class="sv-dg-meter" aria-hidden="true"><i data-meter></i></div><p class="sv-dg-sum" data-sum></p>
+<p class="sv-dg-k sv-dg-k2">Te recomendamos empezar por</p><ol class="sv-dg-recs" data-recs></ol>
+<div class="sv-dg-actions"><a class="sv-dg-wa" data-wa href="https://wa.me/{WA}" target="_blank" rel="noopener">Recibir mi diagnóstico por WhatsApp <span aria-hidden="true">→</span></a><button type="button" class="sv-dg-again" data-again>Repetir</button></div>
+</div></div></div></div></section>'''
+rep('<section id="proceso"', DIAG + '<section id="proceso"')
+
+# 17b. LITA conversando (demostración que se escribe sola)
+lita_old = re.search(r'<div class="mt-8 max-w-lg rounded-2xl border border-background/15 bg-background/10 p-5 backdrop-blur-md"><p class="text-xs font-bold uppercase tracking-wider text-primary">LITA</p><p[^>]*>“Hola, soy LITA\..*?</p></div>', s)
+assert lita_old
+s = s.replace(lita_old.group(0), '''<div class="sv-chat" data-chat aria-label="Ejemplo de conversación con LITA">
+<div class="sv-chat-head"><span class="sv-chat-av" aria-hidden="true">L</span><div><b>LITA</b><span class="sv-chat-on">en línea</span></div><span class="sv-chat-demo">Demostración</span></div>
+<div class="sv-chat-body" data-chat-body><div class="sv-msg sv-msg-l">Hola, soy LITA. Cuéntame qué quieres ordenar en tu organización y encontremos juntos el mejor camino.</div></div>
+</div>''', 1)
+
+# 17c. Lema del logo, grande, al inicio del pie de página
+rep('<footer class="bg-foreground pb-8 pt-16 text-background"><div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">',
+    '<footer class="bg-foreground pb-8 pt-16 text-background"><div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">'
+    '<div class="sv-motto" aria-label="Conectamos personas, datos y decisiones."><p class="sv-motto-k">Nuestra promesa</p>'
+    '<p class="sv-motto-t" aria-hidden="true">Conectamos <span class="sv-node">personas</span><span class="sv-syn"></span><span class="sv-node">datos</span><span class="sv-syn"></span>y <span class="sv-node">decisiones</span>.</p></div>')
+
+EXTRA = '''<style>
+/* ── Diagnóstico ── */
+.sv-dg-grid { display: grid; gap: 3rem; align-items: center; }
+@media (min-width: 1024px) { .sv-dg-grid { grid-template-columns: .9fr 1.1fr; gap: 4.5rem; } }
+.sv-dg-ul { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+.sv-dg-ul li { padding: .45rem .9rem; border-radius: 999px; border: 1px solid var(--border); font-size: .85rem; color: var(--muted-foreground); background: var(--card); }
+.sv-dg-card { position: relative; padding: clamp(1.5rem, 3.5vw, 2.6rem); border-radius: 2rem; background: var(--card); border: 1px solid var(--border);
+  box-shadow: 0 40px 80px -50px rgb(24 33 45 / .45); min-height: 26rem; }
+.sv-dg-top { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; color: var(--muted-foreground); }
+.sv-dg-top b { color: var(--sv-coral); }
+.sv-dg-back { font-size: .8rem; color: var(--primary); cursor: pointer; }
+.sv-dg-prog { margin-top: .8rem; height: 4px; border-radius: 4px; background: var(--muted); overflow: hidden; }
+.sv-dg-prog i { display: block; height: 100%; width: 25%; background: var(--gradient-brand); transition: width .5s cubic-bezier(.2,.7,.2,1); }
+.sv-dg-step { margin-top: 1.8rem; border: 0; padding: 0; animation: sv-xin .45s cubic-bezier(.2,.7,.2,1); }
+.sv-dg-q { font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
+.sv-dg-opts { margin-top: 1.5rem; display: grid; gap: .7rem; }
+.sv-dg-opt { display: flex; align-items: center; gap: .9rem; width: 100%; text-align: left; padding: 1rem 1.1rem; border-radius: 1rem;
+  border: 1px solid var(--border); background: var(--background); font-weight: 500; cursor: pointer; transition: border-color .2s, background-color .2s, transform .2s; }
+.sv-dg-opt:hover { border-color: var(--primary); transform: translateX(4px); }
+.sv-dg-opt:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.sv-dg-opt[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 9%, var(--background)); }
+.sv-dg-dot { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 2px solid var(--input); transition: border .2s; }
+.sv-dg-opt[aria-pressed="true"] .sv-dg-dot { border: 5px solid var(--primary); }
+.sv-dg-res { margin-top: 1.6rem; animation: sv-xin .55s cubic-bezier(.2,.7,.2,1); }
+.sv-dg-k { font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--sv-coral); }
+.sv-dg-k2 { margin-top: 1.6rem; }
+.sv-dg-level { margin-top: .4rem; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; letter-spacing: -.02em; }
+.sv-dg-meter { margin-top: 1rem; height: 10px; border-radius: 10px; background: linear-gradient(90deg, #2BB673, var(--sv-mango) 50%, var(--sv-coral)); position: relative; }
+.sv-dg-meter i { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--card); border: 3px solid var(--foreground);
+  left: 0; transition: left 1s cubic-bezier(.2,.7,.2,1); }
+.sv-dg-sum { margin-top: 1rem; line-height: 1.65; color: var(--muted-foreground); }
+.sv-dg-recs { margin-top: .8rem; display: grid; gap: .6rem; counter-reset: r; }
+.sv-dg-recs li { counter-increment: r; }
+.sv-dg-recs a { display: grid; grid-template-columns: 2rem 1fr auto; align-items: center; gap: .6rem; padding: .85rem 1rem; border-radius: 1rem; background: var(--muted); font-weight: 500; transition: transform .2s; }
+.sv-dg-recs a:hover { transform: translateX(4px); }
+.sv-dg-recs a::before { content: counter(r, decimal-leading-zero); font-size: .75rem; font-weight: 600; color: var(--sv-coral); }
+.sv-dg-recs small { display: block; font-weight: 400; font-size: .82rem; color: var(--muted-foreground); }
+.sv-dg-actions { margin-top: 1.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.sv-dg-wa { display: inline-flex; gap: .5rem; padding: .85rem 1.4rem; border-radius: 999px; background: var(--sv-mango); color: #18212D; font-weight: 600; font-size: .92rem;
+  box-shadow: 0 10px 28px -12px rgb(255 181 71 / .8); transition: transform .2s; }
+.sv-dg-wa:hover { transform: translateY(-2px); }
+.sv-dg-again { font-size: .88rem; color: var(--muted-foreground); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* ── LITA conversando ── */
+.sv-chat { margin-top: 2rem; max-width: 30rem; border-radius: 1.5rem; border: 1px solid rgb(255 255 255 / .14); background: rgb(255 255 255 / .07);
+  backdrop-filter: blur(10px); overflow: hidden; }
+.sv-chat-head { display: flex; align-items: center; gap: .7rem; padding: .85rem 1.1rem; border-bottom: 1px solid rgb(255 255 255 / .1); }
+.sv-chat-head b { display: block; font-size: .9rem; }
+.sv-chat-av { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: linear-gradient(135deg, #5CE1E6, #0A55A3); color: #002A50; font-weight: 700; }
+.sv-chat-on { font-size: .72rem; color: #8EEBEF; display: inline-flex; align-items: center; gap: .35rem; }
+.sv-chat-on::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #2BD47D; box-shadow: 0 0 8px #2BD47D; }
+.sv-chat-demo { margin-left: auto; font-size: .65rem; letter-spacing: .14em; text-transform: uppercase; color: rgb(255 255 255 / .5); }
+.sv-chat-body { display: flex; flex-direction: column; gap: .55rem; padding: 1.1rem; height: 15.5rem; overflow: hidden; justify-content: flex-end;
+  -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+.sv-msg { max-width: 85%; padding: .65rem .9rem; border-radius: 1.1rem; font-size: .9rem; line-height: 1.5; animation: sv-msg .35s cubic-bezier(.2,.7,.2,1); }
+.sv-msg-l { align-self: flex-start; background: rgb(255 255 255 / .12); border-bottom-left-radius: .3rem; }
+.sv-msg-u { align-self: flex-end; background: #5CE1E6; color: #002A50; border-bottom-right-radius: .3rem; font-weight: 500; }
+.sv-typing { display: inline-flex; gap: 4px; padding: .8rem .95rem; }
+.sv-typing i { width: 6px; height: 6px; border-radius: 50%; background: rgb(255 255 255 / .7); animation: sv-dots 1s infinite; }
+.sv-typing i:nth-child(2) { animation-delay: .15s; } .sv-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes sv-dots { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+@keyframes sv-msg { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* ── Lema del logo en el pie ── */
+.sv-motto { padding-bottom: 3.5rem; margin-bottom: 3.5rem; border-bottom: 1px solid rgb(255 255 255 / .12); }
+.sv-motto-k { font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--sv-mango); }
+.sv-motto-t { margin-top: 1rem; font-size: clamp(2rem, 5.4vw, 4.6rem); font-weight: 600; line-height: 1.1; letter-spacing: -.025em; }
+.sv-node { position: relative; color: #5CE1E6; }
+.sv-node::after { content: ""; position: absolute; left: 50%; bottom: -.18em; width: .22em; height: .22em; margin-left: -.11em; border-radius: 50%; background: var(--sv-mango);
+  box-shadow: 0 0 14px var(--sv-mango); animation: sv-node 3s ease-in-out infinite; }
+.sv-node:nth-of-type(2)::after { animation-delay: 1s; } .sv-node:nth-of-type(3)::after { animation-delay: 2s; }
+@keyframes sv-node { 0%, 100% { transform: scale(.6); opacity: .5; } 50% { transform: scale(1.2); opacity: 1; } }
+.sv-syn { display: inline-block; width: .9em; height: 2px; margin: 0 .2em .28em; vertical-align: middle; background: linear-gradient(90deg, #5CE1E6, var(--sv-mango));
+  background-size: 200% 100%; animation: sv-syn 2.4s linear infinite; }
+@keyframes sv-syn { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .sv-node::after, .sv-syn, .sv-msg, .sv-typing i, .sv-dg-step, .sv-dg-res { animation: none; } }
+</style>
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Diagnóstico */
+  var d = document.querySelector('[data-diag]');
+  if (d) {
+    var steps = [].slice.call(d.querySelectorAll('.sv-dg-step')), res = d.querySelector('[data-res]'), back = d.querySelector('[data-back]'),
+        n = d.querySelector('[data-n]'), prog = d.querySelector('[data-prog]'), cur = 0, ans = [];
+    var AREAS = {
+      crm:   ['CRM Sinaptia', 'Clientes, citas y pedidos en un solo lugar, con recordatorios automáticos.', '#crm'],
+      erp:   ['ERP Sinaptia', 'Inventario, compras y nómina conectados en una sola base de datos.', '#erp'],
+      norma: ['Asesoría normativa', 'ISO, SST y habilitación con evidencias ordenadas y listas para auditoría.', '#asesorias'],
+      auto:  ['Automatización con LITA', 'Reportes, recordatorios y tareas repetitivas que se hacen solas.', '#lita']
+    };
+    function go(i){ cur = i; steps.forEach(function(s, k){ s.hidden = k !== i; }); res.hidden = true; back.hidden = i === 0;
+      n.textContent = i + 1; prog.style.width = ((i + 1) / steps.length * 100) + '%'; d.querySelector('.sv-dg-count').hidden = false;
+      var sel = steps[i].querySelector('[aria-pressed="true"]') || steps[i].querySelector('.sv-dg-opt'); if (document.activeElement && d.contains(document.activeElement)) sel.focus(); }
+    function result(){
+      steps.forEach(function(s){ s.hidden = true; }); res.hidden = false; back.hidden = false; prog.style.width = '100%';
+      d.querySelector('.sv-dg-count').hidden = true;
+      var total = ans.reduce(function(a, x){ return a + x.score; }, 0), max = steps.length * 3, lvl, sum;
+      if (total <= 3) { lvl = 'Operación bien encaminada'; sum = 'Tienes buenas bases. El siguiente paso es automatizar y medir mejor para crecer sin desorden.'; }
+      else if (total <= 7) { lvl = 'Orden a medias'; sum = 'Parte de tu operación funciona, pero hay información dispersa que te cuesta tiempo y errores.'; }
+      else { lvl = 'Caos operativo'; sum = 'Buena noticia: es justo donde más se nota el cambio. Ordenar lo esencial libera horas cada semana.'; }
+      d.querySelector('[data-level]').textContent = lvl; d.querySelector('[data-sum]').textContent = sum;
+      d.querySelector('[data-meter]').style.left = '0%'; requestAnimationFrame(function(){ requestAnimationFrame(function(){ d.querySelector('[data-meter]').style.left = (total / max * 100) + '%'; }); });
+      var recs = ans.filter(function(x){ return x.score > 0; }).sort(function(a, b){ return b.score - a.score; });
+      if (!recs.length) recs = [{ area: 'auto' }];
+      d.querySelector('[data-recs]').innerHTML = recs.slice(0, 3).map(function(x){ var a = AREAS[x.area];
+        return '<li><a href="' + a[2] + '"><span>' + a[0] + '<small>' + a[1] + '</small></span><span aria-hidden="true">→</span></a></li>'; }).join('');
+      var txt = 'Hola Sinaptia, hice el diagnóstico en su página.\\nResultado: ' + lvl + ' (' + total + '/' + max + ').\\n' +
+        ans.map(function(x, k){ return (k + 1) + '. ' + x.q + ' → ' + x.t; }).join('\\n') + '\\nQuiero saber por dónde empezar.';
+      d.querySelector('[data-wa]').href = 'https://wa.me/WA_NUM?text=' + encodeURIComponent(txt);
+      d.querySelector('[data-level]').setAttribute('tabindex', '-1'); d.querySelector('[data-level]').focus({ preventScroll: true });
+    }
+    steps.forEach(function(s, i){ s.querySelectorAll('.sv-dg-opt').forEach(function(b){ b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function(){ s.querySelectorAll('.sv-dg-opt').forEach(function(o){ o.setAttribute('aria-pressed', o === b); });
+        ans[i] = { area: b.dataset.area, score: +b.dataset.score, q: s.querySelector('legend').textContent, t: b.textContent };
+        setTimeout(function(){ i < steps.length - 1 ? go(i + 1) : result(); }, reduce ? 0 : 280); }); }); });
+    back.addEventListener('click', function(){ go(res.hidden ? Math.max(cur - 1, 0) : steps.length - 1); });
+    d.querySelector('[data-again]').addEventListener('click', function(){ ans = []; d.querySelectorAll('.sv-dg-opt').forEach(function(o){ o.setAttribute('aria-pressed', 'false'); }); go(0); });
+  }
+
+  /* LITA conversando */
+  var chat = document.querySelector('[data-chat]');
+  if (chat) {
+    var body = chat.querySelector('[data-chat-body]');
+    var CONV = [
+      [['u', '¿Cuántas citas tengo hoy?'], ['l', 'Tienes 12 citas. Dos clientas aún no confirman. ¿Les envío un recordatorio por WhatsApp?'], ['u', 'Sí, envíalo.'], ['l', 'Listo ✓ Recordatorios enviados. Te aviso cuando respondan.']],
+      [['u', '¿Qué documentos de SST vencen este mes?'], ['l', 'Tres: la matriz de riesgos, el plan de emergencias y un certificado de trabajo en alturas.'], ['u', 'Avísale a los responsables.'], ['l', 'Hecho ✓ Les envié la tarea con fecha límite del viernes.']],
+      [['u', '¿Cómo cerramos las ventas de la semana?'], ['l', 'Vendiste 18 % más que la semana pasada. La referencia que más rota es la camisa lino talla M.'], ['u', '¿Hay que reponer?'], ['l', 'Sí: quedan 4 unidades. Dejé lista la orden de compra para que la apruebes.']]
+    ];
+    function add(who, t){ var m = document.createElement('div'); m.className = 'sv-msg sv-msg-' + who; m.textContent = t; body.appendChild(m);
+      while (body.children.length > 6) body.removeChild(body.firstChild); return m; }
+    if (reduce) { CONV[0].forEach(function(m){ add(m[0], m[1]); }); }
+    else {
+      var ci = 0, mi = 0, started = false, visible = false, t;
+      function next(){
+        if (!visible) { t = setTimeout(next, 800); return; }
+        var conv = CONV[ci];
+        if (mi >= conv.length) { ci = (ci + 1) % CONV.length; mi = 0; t = setTimeout(function(){ body.innerHTML = ''; next(); }, 3200); return; }
+        var m = conv[mi++];
+        if (m[0] === 'l') { var ty = document.createElement('div'); ty.className = 'sv-msg sv-msg-l sv-typing'; ty.innerHTML = '<i></i><i></i><i></i>'; ty.setAttribute('aria-hidden', 'true'); body.appendChild(ty);
+          t = setTimeout(function(){ ty.remove(); add('l', m[1]); t = setTimeout(next, 1700); }, 1100 + m[1].length * 12); }
+        else { t = setTimeout(function(){ add('u', m[1]); t = setTimeout(next, 700); }, 600); }
+      }
+      new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if (visible && !started) { started = true; t = setTimeout(next, 1200); } }, { threshold: .4 }).observe(chat);
+    }
+  }
+})();
+</script>
+</body>'''.replace('WA_NUM', WA)
+rep('</body>', EXTRA)
+# El pie ya no repite el lema (ahora va grande arriba)
+rep('Conectamos personas, datos y decisiones para convertir el caos operativo en control.</p>',
+    'Tecnología, consultoría e inteligencia artificial hechas en Barranquilla para toda la Costa Caribe.</p>')
 # Foto del equipo: profesionales costeños en Barranquilla (río Magdalena y puente Pumarejo al fondo)
 import base64, os
 _team = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'media', 'equipo-barranquilla.webp')

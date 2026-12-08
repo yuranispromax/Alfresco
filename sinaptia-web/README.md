@@ -40,6 +40,14 @@ sinaptia-web/
 | Accesibilidad | Enlace "Saltar al contenido", foco visible, subtítulos, respeta "reducir movimiento" |
 | Rendimiento | Sin librerías externas; video optimizado (9 MB) con inicio rápido; fuentes woff2 |
 
+## Detalles propios de Sinaptia
+| Detalle | En la página |
+|---|---|
+| Diagnóstico en 1 minuto (`#diagnostico`) | 4 preguntas → nivel (bien encaminada / orden a medias / caos operativo), medidor y hasta 3 recomendaciones con enlace a CRM, ERP, Asesorías o LITA; el resultado se envía por WhatsApp (310 819 8920) con las respuestas |
+| LITA conversando | Chat de demostración que se escribe solo (citas, SST, ventas); marcado como "Demostración"; arranca al verse |
+| Lema del logo | "Conectamos personas — datos — y decisiones." grande en el pie, con nodos que laten |
+| Red que reacciona al cursor | Los nodos se conectan y se acercan al puntero en el inicio y el ERP |
+
 ## Correcciones de contenido
 - **ISO 17001 → ISO 14001 (Gestión ambiental):** ISO 17001 no es una norma de sistema de gestión.
 - **Res. 3100:** es la norma de **habilitación en salud**, no de estándares mínimos del SG-SST (esos son la Res. 0312, que ya aparece en su propia tarjeta).
