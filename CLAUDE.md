@@ -1,6 +1,6 @@
 # SINAPTIA · memoria del proyecto
 
-Este repositorio es **solo de Sinaptia**. No incluir aquí nada de MiRed ni del tablero de compras de Alfresco (ese trabajo vive en las ramas `claude/optimistic-hypatia-80mlrc` y `claude/free-tools-integration-hul3zv`).
+Este repositorio es **solo de Sinaptia**. No incluir aquí nada de MiRed ni del tablero de compras de Alfresco (sus ramas se borraron; la usuaria guardó respaldos en zip fuera del repositorio).
 
 ## Cómo trabajar con la usuaria
 - Responder en **español**, directo: sin saludos, sin despedidas, sin preguntas innecesarias (elegir la opción más profesional y ejecutar).
@@ -39,4 +39,3 @@ Empresa de **Barranquilla, Colombia** ("Orgullosamente barranquilleros"): tecnol
 3. Si el ERP realmente tiene el módulo **Gestión ambiental** y si son **8** frentes de asesoría.
 4. El método tiene **4 pasos en el video y 5 en la web**: unificar.
 5. Publicar el sitio (hosting estático: Netlify, Vercel, GitHub Pages o el dominio propio).
-6. Si quiere, borrar de GitHub las ramas ajenas (MiRed y compras) después de guardarlas en otro repositorio.
