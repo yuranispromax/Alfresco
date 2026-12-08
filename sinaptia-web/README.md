@@ -14,7 +14,7 @@ sinaptia-web/
 ```
 
 ## Diseño
-- **Tipografía:** Nourd (textos y titulares) + Playfair Display en cursiva para las palabras de acento.
+- **Tipografía:** Nourd (textos y titulares) + Playfair Display en cursiva, solo en 4 titulares (inicio, Nosotros, LITA, Contacto).
 - **Video en el inicio:** se reproduce solo, silenciado y en bucle; "Activar sonido" lo reinicia con voz. En celular aparece primero.
 - **Párrafos justificados** con división silábica en español.
 
@@ -25,7 +25,8 @@ sinaptia-web/
 | Tipografía cinética | El titular entra palabra por palabra; el acento en cursiva tiene un brillo en movimiento |
 | Microinteracciones | Brillo que sigue el cursor en tarjetas, destello en botones, línea animada en los subtítulos de sección, contadores |
 | Tema claro / oscuro | Selector "Claro · Oscuro" en el encabezado (solo iconos en móvil); arranca según el sistema y recuerda la elección |
-| Formas orgánicas | Manchas de color que cambian de forma en el fondo del inicio |
+| Identidad propia | Red neuronal animada (nodos, conexiones y pulsos) detrás del inicio y del ERP, en lugar de cuadrícula y manchas genéricas |
+| Explorador CRM / ERP | Lista de módulos + panel grande "Hoy → Con Sinaptia" (como el video); recorre solo mientras está a la vista, se detiene al interactuar; en celular son pestañas deslizables |
 | 3D | El video se inclina con el cursor |
 | Accesibilidad | Enlace "Saltar al contenido", foco visible, subtítulos, respeta "reducir movimiento" |
 | Rendimiento | Sin librerías externas; video optimizado (9 MB) con inicio rápido; fuentes woff2 |

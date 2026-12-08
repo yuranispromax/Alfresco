@@ -91,17 +91,18 @@ def accent(full, word, close='</h2>'):
 
 rep('Del caos operativo al <span class="text-gradient">control de tu negocio.</span>',
     'Del caos operativo al <span class="text-gradient sv-accent-hero">control de tu negocio.</span>')
+# Cursiva de acento solo en 4 titulares clave (inicio, Nosotros, LITA, Contacto): si está en todos, deja de destacar
 accent('Convertimos el caos operativo en control.', 'control')
-accent('La plataforma tecnológica de referencia en Colombia.', 'referencia')
-accent('Nacimos en Barranquilla para transformar la Costa Caribe.', 'Costa Caribe')
-accent('Valores que se notan en cada solución', 'cada solución')
-accent('Partimos de tecnología creada por nosotros', 'por nosotros')
-accent('Un CRM hecho para tu tipo de negocio', 'tu tipo de negocio')
-accent('Tu sistema de gestión integral, sin papeles.', 'sin papeles')
-accent('Cumplimiento normativo que sí aterriza en tu operación', 'sí aterriza')
-accent('Cinco pasos para llegar a la mejor solución', 'mejor solución')
-accent('Organizaciones que confían en Sinaptia', 'confían')
-accent('Preguntas frecuentes', 'frecuentes')
+# accent('La plataforma tecnológica de referencia en Colombia.', 'referencia')
+# accent('Nacimos en Barranquilla para transformar la Costa Caribe.', 'Costa Caribe')
+# accent('Valores que se notan en cada solución', 'cada solución')
+# accent('Partimos de tecnología creada por nosotros', 'por nosotros')
+# accent('Un CRM hecho para tu tipo de negocio', 'tu tipo de negocio')
+# accent('Tu sistema de gestión integral, sin papeles.', 'sin papeles')
+# accent('Cumplimiento normativo que sí aterriza en tu operación', 'sí aterriza')
+# accent('Cinco pasos para llegar a la mejor solución', 'mejor solución')
+# accent('Organizaciones que confían en Sinaptia', 'confían')
+# accent('Preguntas frecuentes', 'frecuentes')
 rep('Conoce a <span class="text-primary">LITA.</span>', 'Conoce a <span class="text-primary sv-accent">LITA.</span>')
 rep('Nosotros te ayudamos a construir la solución.</span>',
     'Nosotros te ayudamos a construir la <em class="sv-accent">solución</em>.</span>')
@@ -111,7 +112,7 @@ rep('lg:grid-cols-[1.02fr_.98fr]', 'lg:grid-cols-[1.02fr_.98fr] sv-hero-grid')
 pat = re.compile(r'<div class="reveal-scale relative" style="transition-delay:160ms">.*?Tecnología que se adapta a ti</p></div></div>', re.S)
 found = pat.findall(s)
 assert len(found) == 1, len(found)
-s = s.replace(found[0], '''<div class="reveal-scale relative sv-hero-media" style="transition-delay:160ms"><div class="animate-orbit absolute -right-8 -top-10 h-28 w-28 rounded-full border border-dashed border-primary/30"></div>
+s = s.replace(found[0], '''<div class="reveal-scale relative sv-hero-media" style="transition-delay:160ms">
 <div class="sv-hero-glow" aria-hidden="true"></div>
 <div class="sv-hero-video shadow-soft" id="sv-tilt">
 <video id="sv-video" autoplay muted loop playsinline preload="auto" poster="media/sinaptia-video-poster.jpg" aria-label="Video corporativo de Sinaptia: quiénes somos y qué hacemos">
@@ -379,7 +380,7 @@ rep('</svg></a><button class="rounded-full border border-border p-2 lg:hidden"',
 
 # 13. Formas orgánicas en el fondo del inicio
 rep('<div class="grid-bg absolute inset-0 opacity-60"></div>',
-    '<div class="grid-bg absolute inset-0 opacity-60"></div><div class="sv-blob sv-blob-a" aria-hidden="true"></div><div class="sv-blob sv-blob-b" aria-hidden="true"></div>')
+    '<canvas class="sv-neural" data-neural aria-hidden="true"></canvas>')  # red neuronal propia (reemplaza cuadrícula y manchas)
 
 # 14. Personalización: el inicio se adapta al tipo de organización del visitante
 rep('<p class="reveal mt-6 max-w-xl', '<p id="sv-hero-copy" class="reveal mt-6 max-w-xl')
@@ -400,6 +401,7 @@ CSS2 = '''
 .sv-skip { position: fixed; left: 1rem; top: -4rem; z-index: 100; padding: .7rem 1.1rem; border-radius: .75rem; background: var(--primary);
   color: var(--primary-foreground); font-weight: 600; transition: top .2s; }
 .sv-skip:focus { top: 1rem; }
+.sv-skip:not(:focus) { opacity: 0; clip-path: inset(50%); pointer-events: none; }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 
 /* ── Modo oscuro ── */
@@ -537,6 +539,206 @@ JS2 = '''<script>
 </script>
 </body>'''
 rep('</body>', JS2)
+
+# ───────────── 15. Explorador interactivo de CRM y ERP + red neuronal de fondo ─────────────
+import html as _html
+def _clean(t):
+    return re.sub(r'\s+', ' ', re.sub(r'<!-- -->', '', t)).strip()
+
+def explorer(key, label, items, extra=None):
+    """items: [(titulo, reto, respuesta)]. extra: (titulo_tab, html_panel) para la última pestaña."""
+    total = len(items)
+    tabs, panels = [], []
+    for i, (t, r, a) in enumerate(items, 1):
+        sel = 'true' if i == 1 else 'false'
+        tabs.append(f'<button type="button" role="tab" id="{key}-t{i}" aria-controls="{key}-p{i}" aria-selected="{sel}" tabindex="{0 if i == 1 else -1}">'
+                    f'<span class="sv-x-n">{i:02d}</span><span class="sv-x-tt">{t}</span><span class="sv-x-bar" aria-hidden="true"></span></button>')
+        panels.append(f'<div role="tabpanel" id="{key}-p{i}" aria-labelledby="{key}-t{i}" class="sv-x-panel"{"" if i == 1 else " hidden"}>'
+                      f'<span class="sv-x-big" aria-hidden="true">{i:02d}</span>'
+                      f'<p class="sv-x-tag">{label} · {i:02d} / {total:02d}</p><h3 class="sv-x-h">{t}</h3>'
+                      f'<div class="sv-x-flow"><div class="sv-x-now"><span class="sv-x-k">Hoy</span><p>{r}</p></div>'
+                      f'<div class="sv-x-link" aria-hidden="true"><i></i></div>'
+                      f'<div class="sv-x-then"><span class="sv-x-k">Con Sinaptia</span><p>{a}</p></div></div>'
+                      f'<a href="#contacto" class="sv-x-cta">Quiero esto para mi organización <span aria-hidden="true">→</span></a></div>')
+    if extra:
+        i = total + 1
+        tabs.append(f'<button type="button" role="tab" id="{key}-t{i}" aria-controls="{key}-p{i}" aria-selected="false" tabindex="-1" class="sv-x-more">'
+                    f'<span class="sv-x-n">+</span><span class="sv-x-tt">{extra[0]}</span><span class="sv-x-bar" aria-hidden="true"></span></button>')
+        panels.append(f'<div role="tabpanel" id="{key}-p{i}" aria-labelledby="{key}-t{i}" class="sv-x-panel sv-x-panel-more" hidden>'
+                      f'<span class="sv-x-big" aria-hidden="true">+</span>{extra[1]}</div>')
+    return (f'<div class="sv-x reveal mt-14" data-explorer><div class="sv-x-list" role="tablist" aria-label="{label}: elige un módulo" aria-orientation="vertical">'
+            + ''.join(tabs) + '</div><div class="sv-x-stage">' + ''.join(panels) + '</div></div>')
+
+# CRM
+m = re.search(r'<div class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">(.*?)</div><div class="reveal mt-10 flex', s, re.S)
+assert m
+crm = [(_clean(re.search(r'<h3[^>]*>(.*?)</h3>', a).group(1)),
+        _clean(re.search(r'El reto</p><p[^>]*>(.*?)</p>', a).group(1)),
+        _clean(re.search(r'La solución Sinaptia</p><p[^>]*>(.*?)</p>', a).group(1)))
+       for a in re.findall(r'<article.*?</article>', m.group(1), re.S)]
+assert len(crm) == 6, len(crm)
+s = s[:m.start()] + explorer('crm', 'CRM', crm) + s[m.end() - len('<div class="reveal mt-10 flex'):]
+
+# ERP
+m = re.search(r'<div class="mt-14 grid gap-px overflow-hidden[^"]*">(.*?)</div><div class="reveal mt-10 text-center">', s, re.S)
+assert m
+arts = re.findall(r'<article.*?</article>', m.group(1), re.S)
+erp = [(_clean(re.search(r'<h3[^>]*>(.*?)</h3>', a).group(1)),
+        _clean(re.search(r'El reto:</strong>(.*?)</p>', a).group(1)),
+        _clean(re.search(r'Nuestra respuesta:</strong>(.*?)</p>', a).group(1)))
+       for a in arts if 'sv-erp-cta' not in a]
+assert len(erp) == 11, len(erp)
+more = ('<p class="sv-x-tag">¿Otro proceso?</p><h3 class="sv-x-h">Lo desarrollamos a tu medida</h3>'
+        '<p class="sv-x-lead">Si tu operación necesita un módulo que no está en la lista, lo diseñamos e integramos con el resto del sistema: '
+        'una sola base de datos, los mismos usuarios y los mismos reportes.</p>'
+        '<a href="#contacto" class="sv-x-cta">Cuéntanos tu proceso <span aria-hidden="true">→</span></a>')
+s = s[:m.start()] + explorer('erp', 'ERP', erp, ('¿Otro proceso?', more)) + s[m.end() - len('<div class="reveal mt-10 text-center">'):]
+
+# Red neuronal también detrás del ERP
+rep('<section id="erp" class="scroll-mt-24 bg-foreground py-24 text-background sm:py-28">',
+    '<section id="erp" class="scroll-mt-24 bg-foreground py-24 text-background sm:py-28 sv-has-neural"><canvas class="sv-neural sv-neural-soft" data-neural aria-hidden="true"></canvas>')
+
+X_CSS = '''<style>
+/* ── Red neuronal de fondo ── */
+.sv-neural { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: var(--primary);
+  -webkit-mask-image: linear-gradient(100deg, transparent 30%, #000 68%); mask-image: linear-gradient(100deg, transparent 30%, #000 68%); opacity: .75; }
+.sv-has-neural { position: relative; overflow: hidden; }
+.sv-has-neural > .mx-auto { position: relative; z-index: 1; }
+.sv-neural-soft { color: oklch(0.78 0.12 195); opacity: .45;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 35%, #000 85%); mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 35%, #000 85%); }
+
+/* ── Explorador CRM / ERP ── */
+.sv-x { --x-line: color-mix(in oklch, currentColor 13%, transparent); --x-mute: color-mix(in oklch, currentColor 62%, transparent);
+  --x-panel: var(--card); --x-hi: var(--primary); --x-hi-soft: color-mix(in oklch, var(--primary) 12%, transparent);
+  display: grid; gap: 1.5rem; align-items: stretch; }
+#erp .sv-x { --x-panel: color-mix(in oklch, currentColor 5%, transparent); --x-hi: oklch(0.78 0.12 195); --x-hi-soft: oklch(0.78 0.12 195 / .14); }
+@media (min-width: 1024px) { .sv-x { grid-template-columns: minmax(16rem, 21rem) 1fr; gap: 2.5rem; } }
+.sv-x-list { display: flex; flex-direction: column; border-top: 1px solid var(--x-line); }
+.sv-x-list button { position: relative; display: grid; grid-template-columns: 2.4rem 1fr; align-items: center; gap: .5rem; text-align: left;
+  padding: .95rem .25rem .95rem .9rem; border-bottom: 1px solid var(--x-line); color: var(--x-mute); font-weight: 500; font-size: 1.02rem;
+  cursor: pointer; transition: color .25s, background-color .25s, padding .35s cubic-bezier(.2,.7,.2,1); }
+.sv-x-list button:hover { color: inherit; background: var(--x-hi-soft); }
+.sv-x-list button[aria-selected="true"] { color: inherit; font-weight: 600; padding-left: 1.35rem; background: var(--x-hi-soft); }
+.sv-x-list button::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--x-hi); transform: scaleY(0); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.sv-x-list button[aria-selected="true"]::before { transform: scaleY(1); }
+.sv-x-list button:focus-visible { outline: 2px solid var(--x-hi); outline-offset: -2px; }
+.sv-x-n { font-size: .72rem; font-weight: 600; letter-spacing: .08em; color: var(--x-hi); }
+.sv-x-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--x-hi); transform: scaleX(0); transform-origin: left; }
+.sv-x[data-auto] .sv-x-list button[aria-selected="true"] .sv-x-bar { animation: sv-xbar var(--x-dur, 6s) linear forwards; }
+@keyframes sv-xbar { to { transform: scaleX(1); } }
+.sv-x-stage { position: relative; display: grid; align-self: start; }
+@media (min-width: 1024px) { .sv-x-stage { position: sticky; top: 6.5rem; } }
+.sv-x-panel { grid-area: 1 / 1; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center;
+  min-height: 26rem; padding: clamp(1.75rem, 4vw, 3.25rem); border-radius: 2rem; background: var(--x-panel); border: 1px solid var(--x-line);
+  box-shadow: 0 30px 60px -40px oklch(0.25 0.06 250 / .45); animation: sv-xin .55s cubic-bezier(.2,.7,.2,1); }
+@keyframes sv-xin { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.sv-x-big { position: absolute; right: .25em; top: -.12em; font-size: clamp(6rem, 11vw, 10rem); font-weight: 600; line-height: 1; letter-spacing: -.04em;
+  color: transparent; -webkit-text-stroke: 1.5px color-mix(in oklch, var(--x-hi) 30%, transparent); pointer-events: none; user-select: none; }
+.sv-x-flow, .sv-x-h, .sv-x-cta, .sv-x-lead { z-index: 1; }
+.sv-x-tag { position: relative; font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--x-hi); }
+.sv-x-h { position: relative; margin-top: .6rem; font-size: clamp(1.75rem, 3.2vw, 2.6rem); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; }
+.sv-x-flow { position: relative; margin-top: 2rem; display: grid; gap: 1rem; align-items: stretch; }
+@media (min-width: 768px) { .sv-x-flow { grid-template-columns: 1fr 3.5rem 1fr; gap: 0; } }
+.sv-x-now, .sv-x-then { padding: 1.25rem 1.35rem; border-radius: 1.25rem; }
+.sv-x-now { border: 1px dashed var(--x-line); color: var(--x-mute); }
+.sv-x-then { background: var(--x-hi-soft); border: 1px solid color-mix(in oklch, var(--x-hi) 45%, transparent); font-weight: 500; }
+.sv-x-k { display: block; margin-bottom: .5rem; font-size: .7rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.sv-x-then .sv-x-k { color: var(--x-hi); }
+.sv-x-now p, .sv-x-then p { line-height: 1.6; }
+.sv-x-link { position: relative; display: none; }
+@media (min-width: 768px) { .sv-x-link { display: block; } }
+.sv-x-link::before { content: ""; position: absolute; left: 10%; right: 10%; top: 50%; height: 1px; background: linear-gradient(90deg, var(--x-line), var(--x-hi)); }
+.sv-x-link::after { content: ""; position: absolute; right: 10%; top: calc(50% - 4px); border: 4px solid transparent; border-left: 6px solid var(--x-hi); transform: translateX(5px); }
+.sv-x-link i { position: absolute; top: calc(50% - 3px); left: 10%; width: 6px; height: 6px; border-radius: 50%; background: var(--x-hi);
+  box-shadow: 0 0 10px 2px var(--x-hi); animation: sv-xpulse 1.8s cubic-bezier(.5,0,.3,1) infinite; }
+@keyframes sv-xpulse { 0% { left: 10%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(90% - 6px); opacity: 0; } }
+.sv-x-lead { position: relative; margin-top: 1.2rem; max-width: 36rem; line-height: 1.7; color: var(--x-mute); }
+.sv-x-cta { position: relative; align-self: flex-start; margin-top: 1.8rem; display: inline-flex; gap: .5rem; font-weight: 600; font-size: .95rem; color: var(--x-hi); }
+.sv-x-cta span { transition: transform .3s; } .sv-x-cta:hover span { transform: translateX(4px); }
+.sv-x-more .sv-x-n { font-size: 1rem; }
+@media (max-width: 1023px) {
+  .sv-x-list { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; border-top: 0; gap: .5rem; padding-bottom: .4rem; scrollbar-width: none; }
+  .sv-x-list::-webkit-scrollbar { display: none; }
+  .sv-x-list button { flex: 0 0 auto; grid-template-columns: auto auto; scroll-snap-align: start; border: 1px solid var(--x-line); border-radius: 999px; padding: .55rem 1rem; font-size: .9rem; }
+  .sv-x-list button[aria-selected="true"] { padding-left: 1rem; border-color: var(--x-hi); }
+  .sv-x-list button::before, .sv-x-bar { display: none; }
+  .sv-x-panel { min-height: 0; }
+  .sv-x-big { font-size: 5rem; right: .2em; top: -.05em; opacity: .7; }
+  .sv-x-h { max-width: 75%; }
+}
+@media (prefers-reduced-motion: reduce) { .sv-x-panel, .sv-x-link i { animation: none; } }
+</style>
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Explorador CRM / ERP: pestañas accesibles + recorrido automático mientras está a la vista */
+  document.querySelectorAll('[data-explorer]').forEach(function(x){
+    var tabs = [].slice.call(x.querySelectorAll('[role="tab"]')), cur = 0, timer = null, stopped = reduce, visible = false, DUR = 6000;
+    function show(i, focus){
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach(function(t, k){ var on = k === cur; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+      if (focus) tabs[cur].focus();
+      var list = x.querySelector('.sv-x-list'); if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: tabs[cur].offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' });
+      schedule();
+    }
+    function schedule(){ clearTimeout(timer); if (stopped || !visible) { x.removeAttribute('data-auto'); return; }
+      x.removeAttribute('data-auto'); void x.offsetWidth; x.style.setProperty('--x-dur', DUR + 'ms'); x.setAttribute('data-auto', '');
+      timer = setTimeout(function(){ show(cur + 1); }, DUR); }
+    function stop(){ stopped = true; clearTimeout(timer); x.removeAttribute('data-auto'); }
+    tabs.forEach(function(t, k){ t.addEventListener('click', function(){ stop(); show(k); }); });
+    x.querySelector('[role="tablist"]').addEventListener('keydown', function(e){
+      var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (e.key === 'Home') { e.preventDefault(); stop(); show(0, true); } else if (e.key === 'End') { e.preventDefault(); stop(); show(tabs.length - 1, true); }
+      else if (d) { e.preventDefault(); stop(); show(cur + d, true); } });
+    x.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') { clearTimeout(timer); x.removeAttribute('data-auto'); } });
+    x.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') schedule(); });
+    x.addEventListener('focusin', stop);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; schedule(); }, { threshold: .45 }).observe(x);
+  });
+
+  /* Red neuronal: nodos que flotan, conexiones y pulsos que viajan entre ellos */
+  document.querySelectorAll('canvas[data-neural]').forEach(function(cv){
+    var ctx = cv.getContext('2d'); if (!ctx) return;
+    var W, H, dpr, nodes = [], pulses = [], run = false, raf, color = '#0aa', frame = 0, LINK = 150;
+    function readColor(){ color = getComputedStyle(cv).color || color; }
+    function size(){ var r = cv.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.max(18, Math.min(90, Math.round(W * H / 15000))); nodes = [];
+      for (var i = 0; i < n; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22, r: 1 + Math.random() * 1.8 });
+      pulses = []; draw(); }
+    function draw(){
+      ctx.clearRect(0, 0, W, H); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = .8;
+      for (var i = 0; i < nodes.length; i++) for (var j = i + 1; j < nodes.length; j++) {
+        var a = nodes[i], b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < LINK) { ctx.globalAlpha = (1 - d / LINK) * .32; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
+      for (i = 0; i < nodes.length; i++) { ctx.globalAlpha = .55; ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, nodes[i].r, 0, 6.283); ctx.fill(); }
+      for (i = pulses.length - 1; i >= 0; i--) { var p = pulses[i]; p.t += .012;
+        if (p.t >= 1) { pulses.splice(i, 1); continue; }
+        var x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
+        ctx.globalAlpha = Math.sin(p.t * Math.PI); ctx.shadowColor = color; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0; }
+      ctx.globalAlpha = 1; }
+    function step(){
+      frame++; if (frame % 90 === 0) readColor();
+      nodes.forEach(function(n){ n.x += n.vx; n.y += n.vy; if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20; if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20; });
+      if (pulses.length < 6 && Math.random() < .05) { var a = nodes[Math.random() * nodes.length | 0], best = null, bd = LINK;
+        nodes.forEach(function(b){ if (b === a) return; var d = Math.hypot(a.x - b.x, a.y - b.y); if (d < bd && Math.random() < .5) { bd = d; best = b; } });
+        if (best) pulses.push({ a: a, b: best, t: 0 }); }
+      draw(); if (run) raf = requestAnimationFrame(step); }
+    function setRun(on){ on = on && !reduce && !document.hidden; if (on === run) return; run = on; if (run) raf = requestAnimationFrame(step); else cancelAnimationFrame(raf); }
+    readColor(); size();
+    var vis = false;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; setRun(vis); }).observe(cv); else setRun(true);
+    document.addEventListener('visibilitychange', function(){ setRun(vis); });
+    var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(size, 200); });
+    new MutationObserver(function(){ setTimeout(function(){ readColor(); draw(); }, 50); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  });
+})();
+</script>
+</body>'''
+rep('</body>', X_CSS)
 
 # Foto del equipo: profesionales costeños en Barranquilla (río Magdalena y puente Pumarejo al fondo)
 import base64, os

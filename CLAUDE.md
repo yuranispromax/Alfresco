@@ -22,6 +22,7 @@ Empresa de **Barranquilla, Colombia** ("Orgullosamente barranquilleros"): tecnol
 ## `sinaptia-web/` · sitio web
 - `index.html` se **genera**: `python3 -I sinaptia-web/build/build_web.py sinaptia-web/build/sinaptia-original.html sinaptia-web/index.html`. No editar `index.html` a mano: todo cambio va en `build_web.py` (reemplazos exactos con `rep()` que verifican que el texto exista).
 - Lo hecho: video corporativo reproduciéndose solo en el inicio (silenciado, botón "Activar sonido"), selector de tema **Claro / Oscuro**, selector "Soy: Empresa / Colegio o universidad / IPS o salud / Comercio o servicios", banda de cifras (11 · 6 · 8 · 24/7) y cinta de servicios, titular animado, párrafos justificados, accesibilidad, textos corregidos.
+- Rediseño anti-plantilla: CRM y ERP como **explorador** (lista + panel "Hoy → Con Sinaptia"), **red neuronal animada** de fondo (inicio y ERP) en vez de cuadrícula/manchas/círculo punteado, y cursiva de acento **solo en 4 titulares** (inicio, Nosotros, LITA, Contacto).
 - Foto del equipo: `media/equipo-barranquilla.webp`, generada con IA (tres profesionales costeños, río Magdalena y puente Pumarejo al fondo; la pantalla del portátil muestra un "Panel de gestión" en español). La tarjeta flotante dice "Tecnología hecha en · La Puerta de Oro de Colombia".
 - Entregables: carpeta completa `sinaptia-web/` (zip) y una versión de un solo archivo con todo incrustado (video en Blob para que arranque también en celular).
 - **Aún no está publicada**: publicar solo cuando ella apruebe.
