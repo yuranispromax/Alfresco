@@ -14,7 +14,7 @@ sinaptia-web/
 ```
 
 ## Diseño
-- **Tipografía:** Nourd (textos y titulares) + Playfair Display en cursiva, solo en 4 titulares (inicio, Nosotros, LITA, Contacto).
+- **Tipografía:** Nourd (textos y titulares) + Fraunces en cursiva (suave y ondulada), solo en 4 titulares (inicio, Nosotros, LITA, Contacto).
 - **Video en el inicio:** se reproduce solo, silenciado y en bucle; "Activar sonido" lo reinicia con voz. En celular aparece primero.
 - **Párrafos justificados** con división silábica en español.
 
@@ -46,10 +46,9 @@ sinaptia-web/
 | Diagnóstico en 1 minuto (`#diagnostico`) | 4 preguntas → nivel (bien encaminada / orden a medias / caos operativo), medidor y hasta 3 recomendaciones con enlace a CRM, ERP, Asesorías o LITA; el resultado se envía por WhatsApp (310 819 8920) con las respuestas |
 | LITA conversando | Chat de demostración que se escribe solo (citas, SST, ventas); marcado como "Demostración"; arranca al verse |
 | Lema del logo | "Conectamos personas — datos — y decisiones." grande en el pie, con nodos que laten |
-| NEO guía el Proceso | Línea de avance ligada al scroll; NEO camina sobre ella y comenta cada paso; los pasos se encienden en coral |
-| Antes / después deslizable | "Hoy" (Excel con errores, notas, chat de WhatsApp) vs. "Con Sinaptia" (panel con indicadores y aviso de LITA), hecho en HTML; se mueve solo una vez al verse |
+| Inicio con el video al frente | Titular en dos columnas arriba; el video ocupa todo el ancho sobre una franja oscura tipo pantalla de cine, con 6 capítulos clicables (Quiénes somos, Propósito, Qué hacemos, Cómo trabajamos, Visión 2030, Hablemos) que muestran el avance |
+| NEO acompaña el Proceso | NEO animado (saluda cada ~7 s; `media/neo-saluda.webp`, animado con Runway y recortado) junto a los pasos; su globo comenta el paso que se ve o el que señalas; los pasos se encienden en coral |
 | Disponibles ahora | En Contacto, con la hora de Barranquilla (UTC−5); horario supuesto L–V 8:00–18:00 y sáb 8:00–12:00 |
-| Franja caribeña | Zigzag coral y mango inspirado en el tejido del sombrero vueltiao, antes del diagnóstico y del pie |
 | Red que reacciona al cursor | Los nodos se conectan y se acercan al puntero en el inicio y el ERP |
 
 ## Correcciones de contenido
